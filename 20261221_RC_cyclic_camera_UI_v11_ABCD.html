@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027 RC 韌性牆實驗｜試體 1 施工流程與影像量測佈設 — 2027 RC Ductile Wall Test, Specimen 1: Construction and Image Measurement</title>
+<style>
+:root{--bg:#0f1b2b;--panel:#16263b;--fg:#e8eef6;--mut:#9fb1c8;--acc:#ffb020;--zh:#ffd37a;}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);
+  font-family:"Segoe UI","Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
+#app{display:flex;flex-direction:column;height:100vh;min-height:340px;position:relative;overflow:hidden}
+#stagebar{display:flex;flex-wrap:wrap;gap:4px;padding:6px 8px;background:var(--panel);align-items:center}
+#stagebar .ttl{font-size:12px;color:var(--mut);margin-right:4px}
+.sbtn{font:inherit;font-size:12px;padding:3px 9px;border-radius:12px;border:1px solid #35506f;background:#1d3150;color:var(--fg);cursor:pointer}
+.sbtn:hover{border-color:var(--acc)}
+.sbtn.done{border-color:#5d9a6b}
+.sbtn.on{background:var(--acc);color:#1a1a1a;border-color:var(--acc);font-weight:600}
+#prog{height:3px;background:#0b1522}
+#prog div{height:100%;width:0;background:var(--acc)}
+#view{flex:1;position:relative;min-height:180px;background:linear-gradient(#f5f8fb,#dbe3ec);touch-action:none}
+#view canvas{display:block;width:100%;height:100%;cursor:grab}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lab{position:absolute;transform:translate(-50%,-100%);background:rgba(15,27,43,.86);color:#fff;font-size:12px;
+  padding:2px 7px;border-radius:4px;white-space:nowrap;line-height:1.3;text-align:center;transition:opacity .15s}
+.lab small{color:var(--zh);display:block;font-size:11px}
+.lab::after{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:rgba(15,27,43,.86)}
+#cmp{position:absolute;left:8px;right:8px;top:42px;bottom:8px;background:rgba(255,255,255,.95);color:#13233a;border-radius:8px;padding:8px 10px;overflow:auto;display:none;box-shadow:0 4px 20px rgba(0,0,0,.18)}
+#cmp h3{margin:0 0 6px;font-size:15px}
+#cmp table{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.35}
+#cmp th{background:#16263b;color:#fff;padding:5px 6px;text-align:left;position:sticky;top:-8px}
+#cmp td{border-top:1px solid #d5dde7;padding:5px 6px;vertical-align:top;transition:opacity .3s,background .3s}
+#cmp td small{display:block;color:#53657c}
+#cmp td:first-child{font-weight:600;white-space:nowrap}
+#cmp tr.cur td{background:#fff3d6}
+#cmp .pro{color:#1d7a3a}#cmp .con{color:#b0362a}
+#sim{position:absolute;left:0;right:0;top:0;bottom:0;background:#1b2636;display:none;color:#e8eef6;z-index:3}
+#sim .side{position:absolute;left:0;top:0;bottom:0;width:270px;overflow-y:auto;padding:8px 10px;background:#16263b;font-size:12px}
+#sim .side h3{margin:2px 0 6px;font-size:14px}
+#sim label{display:block;margin:6px 0 2px;color:#c6d3e4}
+#sim label b{color:#ffd37a}
+#sim select,#sim input[type=range]{width:100%}
+#sim select{background:#0f1b2b;color:#e8eef6;border:1px solid #35506f;border-radius:4px;padding:2px}
+#sim .row{margin:6px 0;display:flex;flex-wrap:wrap;gap:3px;align-items:center}
+#sim .row button,#smJpg,#smReset{font:inherit;font-size:12px;padding:3px 8px;border-radius:4px;border:1px solid #35506f;background:#1d3150;color:#e8eef6;cursor:pointer}
+#sim .row button.on{background:#ffb020;color:#1a1a1a;border-color:#ffb020;font-weight:600}
+#smJpg{width:100%;margin-top:8px;padding:6px;background:#ffb020;color:#1a1a1a;font-weight:700;border-color:#ffb020}
+#smJpg:disabled{opacity:.5;cursor:wait}
+#smInfo{margin-top:8px;padding:6px;background:#0f1b2b;border-radius:4px;line-height:1.5;font-size:11.5px}
+#smInfo b{color:#ffd37a}
+#smProg{font-size:11.5px;color:#ffd37a;min-height:16px;margin-top:3px}
+#sim .help{margin-top:6px;color:#9fb1c8;font-size:11px;line-height:1.45}
+#sim .pv{position:absolute;left:270px;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center;padding:6px}
+#smCv{background:#000;cursor:grab;box-shadow:0 2px 12px rgba(0,0,0,.4);touch-action:none}
+@media (max-width:700px){#sim .side{position:absolute;width:auto;right:0;bottom:auto;max-height:45%}#sim .pv{left:0;top:45%}}
+#stageTitle{position:absolute;left:8px;top:8px;background:rgba(15,27,43,.82);padding:4px 10px;border-radius:6px;font-size:13px;pointer-events:none;max-width:70%}
+#stageTitle small{color:var(--zh)}
+#hint{position:absolute;right:8px;bottom:6px;font-size:11px;color:#51657d;pointer-events:none}
+#cc{background:#0b1522;padding:6px 12px;font-size:15px;line-height:1.45;text-align:center;min-height:30px;max-height:34vh;overflow-y:auto}
+#cc .zh{color:var(--zh)}
+#cc .en{color:#e8eef6}
+#cc.empty{min-height:0;padding:0}
+#ctrl{display:flex;flex-wrap:wrap;gap:6px 10px;padding:6px 8px;background:var(--panel);align-items:center}
+.grp{display:flex;gap:3px;align-items:center;font-size:12px;color:var(--mut)}
+.grp span{margin-right:2px}
+button.c{font:inherit;font-size:12px;padding:4px 9px;border-radius:5px;border:1px solid #35506f;background:#1d3150;color:var(--fg);cursor:pointer}
+button.c:hover{border-color:var(--acc)}
+button.c.on{background:var(--acc);color:#1a1a1a;border-color:var(--acc);font-weight:600}
+button.big{font-size:13px;padding:5px 14px;font-weight:600}
+#cover{position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:14px;
+  background:radial-gradient(ellipse at 30% 20%,rgba(31,56,90,.93),rgba(10,20,34,.96));overflow:auto}
+#cover .box{max-width:860px;width:100%}
+#cover .tag{display:inline-block;font-size:12px;color:#1a1a1a;background:var(--acc);border-radius:3px;padding:1px 8px;margin-bottom:8px}
+#cover h1{margin:0 0 4px;font-size:clamp(20px,3.4vw,32px);line-height:1.25}
+#cover h2{margin:0 0 12px;font-size:clamp(14px,2vw,19px);font-weight:400;color:var(--mut)}
+#cover p{margin:0 0 12px;font-size:clamp(13px,1.6vw,16px);line-height:1.55}
+#cover p .zh{color:var(--zh)}
+#cover ol{margin:0 0 16px;padding-left:22px;columns:2;column-gap:28px;font-size:clamp(12px,1.5vw,15px);line-height:1.6}
+#cover ol li{break-inside:avoid;cursor:pointer}
+#cover ol li:hover{color:var(--acc)}
+#cover ol li small{color:var(--mut)}
+#playBig{font:inherit;font-size:clamp(16px,2.2vw,22px);font-weight:700;padding:10px 34px;border-radius:30px;border:none;background:var(--acc);color:#1a1a1a;cursor:pointer;box-shadow:0 4px 18px rgba(255,176,32,.35)}
+#playBig:hover{filter:brightness(1.08)}
+#cover .note{font-size:12px;color:var(--mut);margin-top:12px}
+@media (max-width:640px){#cover ol{columns:1}#stagebar .ttl{display:none}}
+
+#sim .side{width:340px;overflow-x:hidden} #sim .pv{left:340px}
+#sim fieldset{min-width:0;border-radius:8px;padding:10px;margin-inline:0}
+#sim input[type=number]{width:100%;min-width:0;background:#0f1b2b;color:#e8eef6;border:1px solid #45617f;border-radius:5px;padding:6px;font:inherit}
+#sim select{padding:6px} #sim .cyPair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#sim .exportPanel{margin:10px 0;padding:10px;background:#0f1b2b;border:1px solid #35506f;border-radius:8px}
+#sim .exportPanel h3{margin:0 0 8px} #sim #smJpg,#sim #cyRun{width:100%;padding:10px 5px;border-radius:6px;font:inherit;font-weight:700;cursor:pointer;white-space:normal}
+#sim #smJpg{background:#263b55;color:#e8eef6;border:1px solid #45617f;margin:0 0 8px}
+#sim #cyRun{background:#ffb020;color:#17202a;border:1px solid #ffb020}
+#sim #cyStop{width:100%;margin-top:8px;padding:6px;background:#263b55;color:#e8eef6;border:1px solid #45617f;border-radius:5px;cursor:pointer}
+#sim button:disabled{opacity:.45;cursor:not-allowed!important} #cyCount{font-weight:700;color:#ffd37a;margin:8px 0}
+#cyProgress{width:100%;height:12px;accent-color:#ffb020} #cyStatus{display:block;margin-top:6px;color:#c6d3e4} #smProg{overflow-wrap:anywhere}
+@media(max-width:700px){#sim .side{width:auto;right:0;max-height:55%}#sim .pv{left:0;top:55%}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="stagebar"><span class="ttl">階段 Stages：</span></div>
+  <div id="prog"><div></div></div>
+  <div id="view">
+    <canvas id="cv"></canvas>
+    <div id="labels"></div>
+    <div id="stageTitle"></div>
+    <div id="cmp"></div>
+    <div id="sim">
+      <div class="side">
+        <h3>相機影像模擬<br><small style="color:#9fb1c8;font-weight:400">Camera image simulator</small></h3>
+        <label>相機 Camera<select id="smModel">
+          <option value="gopro">GoPro HERO12 Black（5568×4872）</option>
+          <option value="dji">DJI Osmo Action 5 Pro（8000×4512）</option></select></label>
+        <label>鏡頭模型 Lens model<select id="smLens">
+          <option value="fish">Wide 廣角原始（魚眼，等距模型）raw fisheye, equidistant</option>
+          <option value="pin">Linear 直線（已校正，針孔模型）corrected, pinhole</option></select></label>
+        <label>相機方向 Orientation<select id="smOri">
+          <option value="L">橫放 Landscape</option><option value="P">直放 Portrait</option></select></label>
+        <label>焦距 f = <b id="smFv"></b> px（估計值，可調 estimate, adjustable）<input type="range" id="smF" min="1500" max="6500" step="10"></label>
+        <div class="row">方案 Option：<button data-coat="A" class="on">A 散斑 Speckle</button><button data-coat="B">B AprilTag</button><button data-coat="C">C 規則網格 Grid</button><button data-coat="D">D 網格＋AprilTag</button></div>
+        <label id="smDl">斑點直徑 Speckle size = <b id="smDv">4</b> mm<input type="range" id="smD" min="1" max="10" step="0.5" value="4"></label>
+        <label>雜訊 Noise σ = <b id="smNv">3</b> DN（0–255）<input type="range" id="smN" min="0" max="25" step="0.5" value="3"></label>
+        <label>對焦失準 Defocus blur = <b id="smBv">0</b> px<input type="range" id="smB" min="0" max="20" step="0.5" value="0"></label>
+        <div class="row">位置 Preset：<button data-pre="-450">左主 L main</button><button data-pre="450">右主 R main</button><button data-pre="-600">左備 L spare</button><button data-pre="600">右備 R spare</button></div>
+        <fieldset style="margin-top:10px;border:1px solid #35506f"><legend>反覆載重位移 Cyclic displacement</legend>
+<label>預覽位移 Δ (mm)<input id="cyDelta" type="number" step="0.1" value="0"></label><div id="cyDrift"></div>
+<div class="cyPair"><label>正向峰值 +X (mm)<input id="cyPos" type="number" min="0" step="0.1" value="15"></label>
+<label>負向峰值幅值 −X (mm)<input id="cyNeg" type="number" min="0" step="0.1" value="15"></label></div>
+<div class="cyPair"><label>正向照片張數（含峰值）<input id="cyNP" type="number" min="1" max="200" value="5"></label>
+<label>負向照片張數（含峰值）<input id="cyNN" type="number" min="1" max="200" value="5"></label></div>
+<label>載重路徑<select id="cyMode"><option value="both">完整循環 0 → +Δ → 0 → −Δ → 0</option><option value="pos">僅正向 0 → +Δ</option><option value="neg">僅負向 0 → −Δ</option></select></label>
+<label>循環次數<input id="cyCycles" type="number" min="1" max="20" value="1"></label>
+<label>輸出解析度<select id="cyRes"><option value="full">相機全解析度</option><option value="4k">3840 px 長邊（維持比例）</option><option value="hd">1920 px 長邊（維持比例）</option></select></label>
+<div id="cyCount"></div>
+<div class="help">正負向張數為各自從零至峰值的等距取樣數；完整循環另輸出卸載影像。均勻剪切、無裂縫及滑移，非力學分析。</div></fieldset><div id="smInfo"></div>
+        <section class="exportPanel"><h3>相機影像輸出 Image export</h3>
+<button id="smJpg" type="button">生成單張預覽照片<br><small id="singleDetail">目前位移 0.00 mm · 1 張 JPG · 全解析度</small></button>
+<button id="cyRun" type="button"><span id="cyRunText">自動生成反覆載重照片</span><br><small id="cyResText">JPG + CSV + ZIP</small></button>
+<div id="cyStatus" role="status" aria-live="polite">尚未開始 · 0 / 21 張</div><progress id="cyProgress" value="0" max="21"></progress>
+<button id="cyStop" type="button" disabled>停止批次生成</button><div id="smProg" role="status" aria-live="polite"></div></section>
+        <div class="help">在影像上拖曳：轉動視角<br>滾輪：相機前進／後退<br>←→：左右移動　↑↓：上下移動（Shift＝微調）<br>Drag: aim · Wheel: closer/farther · Arrows: move (Shift = fine)<br>內參為依規格推估的近似值；正式分析請以實際校正結果為準。<br>Intrinsics are rough estimates from published specs; use your own calibration for real analysis.</div>
+      </div>
+      <div class="pv"><canvas id="smCv" width="640" height="560"></canvas></div>
+    </div>
+    <div id="hint">拖曳旋轉（可俯視、仰視）・滾輪/雙指縮放　Drag to orbit (above or below) · wheel/pinch to zoom</div>
+  </div>
+  <div id="gridCtrl" style="display:none;padding:6px 12px;background:var(--panel)"><label>方案 C/D 網格間距 Grid spacing：<b id="gridVal">50</b> mm <input id="gridPitch" type="range" min="25" max="50" step="5" value="50"> 25 / 30 / 35 / 40 / 45 / 50 mm</label> <span id="tagCtrl" style="display:none">｜方案 D 每排 AprilTag：<b id="tagVal">5</b> 個 <input id="tagCount" type="range" min="3" max="8" step="1" value="5"> <span id="tagTotal">共 28 個（含四角 12 個、水平面新增 6 個）</span></span></div><div id="cc"></div>
+  <div id="ctrl">
+    <div class="grp"><button class="c big" id="bPlay">▶ Play</button><button class="c" id="bDone" title="Complete this stage">⏭ 完成本階段 Complete stage</button></div>
+    <div class="grp"><span>速度 Speed</span><button class="c on" data-sp="1">1×</button><button class="c" data-sp="2">2×</button><button class="c" data-sp="4">4×</button></div>
+    <div class="grp"><span>旁白 Narration</span><button class="c on" data-nr="off">Off</button><button class="c" data-nr="en">English</button><button class="c" data-nr="zh">中文</button></div>
+    <div class="grp"><span>CC</span><button class="c on" id="ccEn">En</button><button class="c on" id="ccZh">中文</button></div>
+    <div class="grp"><button class="c" id="bRebar">配筋透視 Rebar</button><button class="c" id="bView" title="Reset view">⟲ 視角 View</button></div>
+  </div>
+
+  <div id="cover">
+    <div class="box">
+      <span class="tag">2027 RC 韌性牆實驗 · Specimen 1</span>
+      <h1>試體 1：施工流程與影像量測佈設</h1>
+      <h2>Specimen 1: Construction Sequence and Image-Measurement Layout</h2>
+      <p><span class="zh">以 3D 動畫說明 RC 空構架、植筋、牆筋與灌漿的施工順序，並比較四種牆面影像量測佈設方式（DIC 散斑、AprilTag、規則網格、網格＋AprilTag）。</span><br>
+      A 3D walk-through of how the RC frame, dowels, wall bars and concrete are built, and of four surface layouts for image measurement (DIC speckle, AprilTags, regular grid and grid + AprilTag).</p>
+      <ol id="coverList"></ol>
+      <button id="playBig">▶ 開始 Play</button>
+      <div class="note">WVT1/WVT2：牆筋及錨定筋共52支；未標彎曲內徑暫採 #3 D40、#4 D60 mm，錨定深度及介面筋位置為示意，非施工放樣。<br>可拖曳旋轉視角；建議開啟旁白或字幕。AprilTag 圖案為示意，非實際編碼。<br>Drag to orbit. Turn on narration or captions. Tag patterns are illustrative only.</div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+(function(){
+"use strict";
+if(!window.THREE){document.getElementById('cover').querySelector('.box').insertAdjacentHTML('beforeend','<p style="color:#ff8080">無法載入 three.js（需要網路連線）。Could not load three.js (internet connection needed).</p>');return;}
+
+/* ================= helpers ================= */
+const clamp01=v=>Math.max(0,Math.min(1,v));
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const sub=(p,a,b)=>clamp01((p-a)/(b-a));
+function stag(p,i,n,w){w=w||0.35;const s=n<=1?0:i/(n-1)*(1-w);return clamp01((p-s)/w);}
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+
+/* ================= three setup ================= */
+const canvas=document.getElementById('cv');
+const view=document.getElementById('view');
+const R=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+R.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+R.outputEncoding=THREE.sRGBEncoding;
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(35,16/9,20,90000);
+scene.add(new THREE.HemisphereLight(0xffffff,0x8a97a8,0.8));
+const dl=new THREE.DirectionalLight(0xffffff,0.75);dl.position.set(3000,6000,5000);scene.add(dl);
+const dl2=new THREE.DirectionalLight(0xffffff,0.3);dl2.position.set(-4000,2500,-3000);scene.add(dl2);
+const grid=new THREE.GridHelper(14000,28,0xa9b4c2,0xc9d1db);grid.position.y=-1;scene.add(grid);
+const maxAniso=R.capabilities.getMaxAnisotropy();
+const maxTex=R.capabilities.maxTextureSize;
+
+const gBase=new THREE.Group(), gMid=new THREE.Group(), gTop=new THREE.Group();
+gMid.matrixAutoUpdate=false;
+scene.add(gBase,gMid,gTop);
+
+/* registry: every animated object is reset each frame, then steps draw it */
+const REG=[];
+function reg(o,op){o.userData.baseOp=(op===undefined?1:op);o.userData.a=1;o.userData.home=o.position.clone();REG.push(o);o.visible=false;return o;}
+function at(o,x,y,z){o.position.set(x,y,z);o.userData.home=o.position.clone();return o;}
+function setOp(o,a){o.userData.a=a;const op=o.userData.baseOp*a;const m=o.material;if(!m)return;
+  m.opacity=op;m.transparent=op<0.999;m.depthWrite=op>0.5;}
+function mat(color,o){o=o||{};return new THREE.MeshStandardMaterial({color,roughness:o.rough!==undefined?o.rough:0.85,metalness:o.metal||0,side:o.side||THREE.FrontSide});}
+function mesh(geo,color,parent,op,o){const m=new THREE.Mesh(geo,mat(color,o));parent.add(m);return reg(m,op);}
+function show(o,a){if(a===undefined)a=1;if(a<=0)return;o.visible=true;setOp(o,a);}
+function growY(o,p){if(p<=0)return;o.visible=true;o.scale.y=Math.max(ease(p),1e-3);}
+
+/* ================= geometry (units: mm; x along wall, y up, z out of plane) ================= */
+const C_OLD=0x9aa3ad, C_NEW=0xcfd4d9, C_OLDBAR=0x7b4a31, C_BAR3=0x9b3b2b, C_BAR4=0xe08a2a, C_DOWEL=0xd23cd2, C_HOLE=0x2c333d;
+const frameMeshes=[];
+// foundation 4500 x 500 x 1500
+const ANCH=[];[-2000,-1000,0,1000,2000].forEach(x=>[-500,500].forEach(z=>ANCH.push([x,z])));
+function perforatedRect(w,h,depth,holes,r){const sh=new THREE.Shape();sh.moveTo(-w/2,-h/2);sh.lineTo(w/2,-h/2);sh.lineTo(w/2,h/2);sh.lineTo(-w/2,h/2);sh.closePath();holes.forEach(([x,y])=>{const p=new THREE.Path();p.absarc(x,y,r,0,Math.PI*2,true);sh.holes.push(p);});return new THREE.ExtrudeGeometry(sh,{depth,bevelEnabled:false,curveSegments:32});}
+const gFound=perforatedRect(4500,1500,500,ANCH.map(([x,z])=>[x,-z]),50);gFound.rotateX(-Math.PI/2);
+const found=mesh(gFound,C_OLD,gBase);frameMeshes.push(found);
+// vertical PVC sleeves Ø100
+const fHoles=[];
+// 10 sleeves: 5 in front of the wall, 5 behind
+ANCH.forEach(([x,z])=>{const g=new THREE.CylinderGeometry(50,50,500,64,1,true);const h=mesh(g,C_HOLE,gBase,1,{side:THREE.BackSide});at(h,x,250,z);fHoles.push(h);});
+// anchor rods to the strong floor: rod Ø50, hex nut ~100 across corners, square washer plate
+const ROD_TOP=605;   // rod sticks out only ~30 mm above the nut (keep short to reduce occlusion)
+const aRod=[],aPlate=[],aNut=[];
+ANCH.forEach(([x,z])=>{
+  const rg=new THREE.CylinderGeometry(25,25,ROD_TOP+100,16);rg.translate(0,(ROD_TOP+100)/2-100,0);
+  const r=mesh(rg,0x4a4f57,gBase,1,{metal:.6,rough:.4});at(r,x,0,z);aRod.push(r);
+  const pl=mesh(new THREE.BoxGeometry(160,20,160),0x9c2f26,gBase,1,{rough:.6});at(pl,x,510,z);aPlate.push(pl);
+  const ng=new THREE.CylinderGeometry(50,50,55,6);const n=mesh(ng,0x2b2f35,gBase,1,{metal:.5,rough:.45});n.rotation.y=Math.PI/6;at(n,x,547.5,z);aNut.push(n);
+});
+// columns 350 (x) by 350 (z), clear height 1500
+const cols=[-1500,1500].map(x=>{const g=new THREE.BoxGeometry(350,1500,350);g.translate(0,750,0);const c=mesh(g,C_OLD,gMid);at(c,x,500,0);frameMeshes.push(c);return c;});
+// top beam 4250 x 600 x 400, y 2000..2600
+const BEAM_PVC_OFFSETS=[265,865,1265,1665,2065,2465,2865,3265,3865];
+const gBeam=perforatedRect(4250,600,400,BEAM_PVC_OFFSETS.map(d=>[d-2125,0]),30);gBeam.translate(0,0,-200);
+const beam=mesh(gBeam,C_OLD,gTop);at(beam,0,2300,0);frameMeshes.push(beam);
+const bHoles=[];
+// F1: 9 sleeves, offsets from left beam edge (mm).
+BEAM_PVC_OFFSETS.forEach(d=>{const g=new THREE.CylinderGeometry(30,30,400,64,1,true);g.rotateX(Math.PI/2);const h=mesh(g,C_HOLE,gTop,1,{side:THREE.BackSide});at(h,d-2125,2300,0);bHoles.push(h);});
+
+// F3-3 accessories. Lifting loop dimensions not dimensioned: illustrative only.
+const liftingLoops=[], m18Rods=[];
+const LOOP={dia:35.8,span:300,top:660,bottom:170,tail:220};
+for(const x of [-1500,1500])for(const z of [-500,500]){
+ const pts=[], r=LOOP.span/2, spring=LOOP.top-r;
+ pts.push(new THREE.Vector3(x-r,LOOP.bottom,z+Math.sign(z)*-LOOP.tail),new THREE.Vector3(x-r,LOOP.bottom,z),new THREE.Vector3(x-r,spring,z));
+ for(let i=1;i<=32;i++){const a=Math.PI-Math.PI*i/32;pts.push(new THREE.Vector3(x+r*Math.cos(a),spring+r*Math.sin(a),z));}
+ pts.push(new THREE.Vector3(x+r,LOOP.bottom,z),new THREE.Vector3(x+r,LOOP.bottom,z-Math.sign(z)*LOOP.tail));
+ const path=new THREE.CurvePath();for(let i=1;i<pts.length;i++)path.add(new THREE.LineCurve3(pts[i-1],pts[i]));
+ const m=mesh(new THREE.TubeGeometry(path,180,LOOP.dia/2,12,false),0xd946cf,gBase,1,{metal:.3});liftingLoops.push(m);
+}
+// F1/F3-3: four M18 rods at each column axis, 180 x 180 grid.
+for(const cx of [-1500,1500])for(const dx of [-90,90])for(const z of [-90,90]){
+ const m=mesh(new THREE.CylinderGeometry(9,9,325,24),0xe08a2a,gTop,1,{metal:.5,rough:.4});at(m,cx+dx,2537.5,z);m18Rods.push(m);
+}
+if(liftingLoops.length!==4||m18Rods.length!==8)throw Error('F3-3 accessory count mismatch');
+
+// bars
+function barGeo(len,dia){const g=new THREE.CylinderGeometry(dia*0.7,dia*0.7,1,8);g.translate(0,0.5,0);g.scale(1,len,1);return g;}
+function vbar(parent,x,y0,len,z,dia,color,down){const m=mesh(barGeo(len,dia),color,parent,1,{rough:.6,metal:.3});if(down)m.rotation.x=Math.PI;at(m,x,y0,z);return m;}
+function hbar(parent,x0,y,len,z,dia,color){const m=mesh(barGeo(len,dia),color,parent,1,{rough:.6,metal:.3});m.rotation.z=-Math.PI/2;at(m,x0,y,z);return m;}
+function xbarZ(parent,x,y,z0,len,dia,color){const m=mesh(barGeo(len,dia),color,parent,1,{rough:.6,metal:.3});m.rotation.x=Math.PI/2;at(m,x,y,z0);return m;}
+
+// F2 / F3-1 / F3-2 reinforcement, one specimen. Dimensions in mm.
+const oldBars=[], rebarCounts={};
+const DIA={3:9.5,4:12.7,5:15.9,7:22.2,8:25.4};
+const STEEL={beam:0x245ce0,foundation:0x245ce0,column:0x459b38,hoop:0xf36b30,baseHoop:0x30343a};
+// Circular centreline fillets: drawing D interpreted as inside bend diameter.
+function bentBar(parent,coords,num,D,color,kind,registry=oldBars){
+ const v=coords.map(p=>new THREE.Vector3(...p)), r=(D+DIA[num])/2, pts=[v[0]];
+ for(let i=1;i<v.length-1;i++){
+  const c=v[i], u=v[i-1].clone().sub(c).normalize(), w=v[i+1].clone().sub(c).normalize();
+  const angle=Math.acos(Math.max(-1,Math.min(1,u.dot(w))));
+  if(angle<.01||angle>Math.PI-.01){pts.push(c);continue;}
+  const t=r/Math.tan(angle/2), A=c.clone().addScaledVector(u,t), B=c.clone().addScaledVector(w,t);
+  const O=c.clone().addScaledVector(u.clone().add(w).normalize(),r/Math.sin(angle/2));
+  const U=A.clone().sub(O).normalize(), V=B.clone().sub(O).normalize(), phi=Math.acos(Math.max(-1,Math.min(1,U.dot(V))));
+  const W=V.clone().addScaledVector(U,-U.dot(V)).normalize();
+  pts.push(A);for(let j=1;j<=12;j++){const q=phi*j/12;pts.push(O.clone().addScaledVector(U,r*Math.cos(q)).addScaledVector(W,r*Math.sin(q)));}
+ }
+ pts.push(v[v.length-1]);
+ const path=new THREE.CurvePath();for(let i=1;i<pts.length;i++)if(pts[i].distanceTo(pts[i-1])>.001)path.add(new THREE.LineCurve3(pts[i-1],pts[i]));
+ const g=new THREE.TubeGeometry(path,Math.max(80,pts.length*3,Math.ceil(path.getLength()/12)),DIA[num]/2,8,false);
+ const m=mesh(g,color,parent,1,{metal:.3,rough:.55});m.userData.rebar={num,D,kind};registry.push(m);rebarCounts[kind]=(rebarCounts[kind]||0)+1;return m;
+}
+// Rectangular hoop with two 135-degree inward hooks; 80 mm straight tails.
+function closedHoop(parent,map,w,h,color,kind,flip=false){
+ const r=(60+DIA[4])/2, k=80/Math.sqrt(2), x=w/2-DIA[4]/2, y=h/2-DIA[4]/2;
+ // Hook tail endpoints include tangent setback at the 135-degree bend.
+ const t=r/Math.tan(Math.PI/8), q=(80+t)/Math.sqrt(2);
+ const p=[[-x+q,y-q],[-x,y],[x,y],[x,-y],[-x,-y],[-x,y],[-x+q,y-q]];
+ // Separate the two hook tails slightly in the normal direction to show both ends.
+ bentBar(parent,p.map(([a,b],i)=>map(flip?-a:a,b,i===0||i===1?-DIA[4]/2:i>=5?DIA[4]/2:0)),4,60,color,kind);
+}
+// Beam: 8 #8, 4150 overall length, 305 end legs; top bars turn down.
+const bz=[-134.5,-134.5/3,134.5/3,134.5];
+for(const z of bz)for(const sign of [-1,1]){
+ const y=2300+sign*234.5, x=2075-DIA[8]/2, end=y-sign*(305-DIA[8]);
+ bentBar(gTop,[[-x,end,z],[-x,y,z],[x,y,z],[x,end,z]],8,160,STEEL.beam,'beamMain');
+}
+// 20 stations, two overlapping 230 x 520 hoops per station.
+// Shift stations locally away from PVC and column longitudinal bars.
+const beamStations=[];
+for(let i=0;i<20;i++){
+ const nominal=-1900+200*i;let x=nominal;
+ const forbidden=BEAM_PVC_OFFSETS.map(d=>d-2125).concat([-1500,1500].flatMap(c=>[c-111.05,c,c+111.05]));
+ for(let d=0;d<=95;d+=1){const candidates=d?[nominal-d,nominal+d]:[nominal];const ok=candidates.find(t=>forbidden.every(f=>Math.abs(t-f)>= (BEAM_PVC_OFFSETS.some(v=>v-2125===f)?45:22)));if(ok!==undefined){x=ok;break;}}
+ beamStations.push(x);
+ for(const z of [-45,45])closedHoop(gTop,(a,b,n)=>[x+n,2300+b,z+a],230,520,STEEL.hoop,'beamHoop',z>0);
+}
+// Foundation: F3-2 cage detail 400 high inside F1/F2 500 concrete.
+// 5 top + 5 bottom + 2 intermediate at each side = 14 #8.
+const fz=[-655.5,-327.75,0,327.75,655.5];
+const fMain=fz.flatMap(z=>[[z,85],[z,415]]).concat([-655.5,655.5].flatMap(z=>[[z,195],[z,305]]));
+for(const [z,y] of fMain){const x=2200-DIA[8]/2;const dir=y>=250?-1:1;const end=y+dir*(305-DIA[8]);bentBar(gBase,[[-x,end,z],[-x,y,z],[x,y,z],[x,end,z]],8,160,STEEL.foundation,'foundationMain');}
+// 22 stations, two opposing U-shaped #5 bars per station; 1384 x 300.
+const foundationStations=[];
+for(let i=0;i<22;i++){
+ const nominal=-2100+200*i;let x=nominal;
+ for(let d=0;d<=95;d++){const ok=(d?[nominal-d,nominal+d]:[nominal]).find(t=>ANCH.every(([a])=>Math.abs(t-a)>=65)&&[-1500,1500].every(c=>[c-111.05,c,c+111.05].every(a=>Math.abs(t-a)>=24)));if(ok!==undefined){x=ok;break;}}
+ foundationStations.push(x);
+ const z=(1384-DIA[5])/2, leg=300-DIA[5];
+ for(const sign of [-1,1]){const y=250+sign*(200-DIA[5]/2), xx=x+sign*DIA[5]/2;bentBar(gBase,[[xx,y-sign*leg,-z],[xx,y,-z],[xx,y,z],[xx,y-sign*leg,z]],5,70,STEEL.baseHoop,'foundationHoop');}
+}
+// Columns: 8 #7 each, 63.95 mm centre cover, 2410 x 270 with 90-degree foot.
+const colOffsets=[[-111.05,-111.05],[0,-111.05],[111.05,-111.05],[-111.05,0],[111.05,0],[-111.05,111.05],[0,111.05],[111.05,111.05]];
+for(const cx of [-1500,1500]){
+ for(const [dx,dz] of colOffsets){
+  const x=cx+dx,z=dz, top=2600-DIA[7]/2, bot=top-(2410-DIA[7]);
+  const u=new THREE.Vector3(dx,0,dz).normalize(), leg=270-DIA[7];
+  bentBar(gMid,[[x+u.x*leg,bot,z+u.z*leg],[x,bot,z],[x,top,z]],7,140,STEEL.column,'columnMain');
+ }
+ // 29 levels per column @75, through the beam joint and foundation joint.
+ for(let i=0;i<29;i++){
+  const y=450+75*i;
+  closedHoop(gMid,(a,b,n)=>[cx+a,y+n,b],270,270,STEEL.hoop,'columnHoop',i%2===1);
+  // Two orthogonal crossties, 270 overall, 80 mm tails, 90/135 degree hooks.
+  const a=(270-DIA[4])/2,r=(60+DIA[4])/2,t=r/Math.tan(Math.PI/8),q=(80+t)/Math.sqrt(2);
+  const pts=[[-a+q,q],[-a,0],[a,0],[a,80+r]];
+  for(let j=0;j<2;j++)bentBar(gMid,pts.map(([u,v])=>j?[cx+v*(i%2?-1:1),y+DIA[4],u]:[cx+u,y-DIA[4],v*(i%2?-1:1)]),4,60,STEEL.hoop,'columnTie');
+ }
+}
+const expectedRebar={beamMain:8,beamHoop:40,foundationMain:14,foundationHoop:44,columnMain:16,columnHoop:58,columnTie:116};
+for(const k in expectedRebar)if(rebarCounts[k]!==expectedRebar[k])throw Error('Rebar count mismatch: '+k);
+
+// WVT2: five asymmetric U anchors per interface, pitch 250.
+// Unspecified bend diameters: provisional inside D=60 (#4), D=40 (#3).
+const DX=[-500,-250,0,250,500];
+const drillTop=[],drillBot=[],dowTop=[],dowBot=[];
+const WVT_D={3:40,4:60};
+function anchor(x,top,list){
+ const r=(WVT_D[4]+DIA[4])/2, face=top?2000:500, sign=top?-1:1;
+ // Long leg extends 300 into existing beam; 589 overall, 200 short straight tail.
+ const tip=face+sign*(589-300-DIA[4]/2), tangent=tip-sign*r;
+ const pts=[[x,face-sign*300,0],[x,tangent,0]];
+ for(let j=1;j<=24;j++){const t=Math.PI*j/24;pts.push([x-r+r*Math.cos(t),tangent+sign*r*Math.sin(t),0]);}
+ pts.push([x-2*r,tangent-sign*200,0]);
+ const path=new THREE.CurvePath();for(let j=1;j<pts.length;j++)path.add(new THREE.LineCurve3(new THREE.Vector3(...pts[j-1]),new THREE.Vector3(...pts[j])));
+ const m=mesh(new THREE.TubeGeometry(path,100,DIA[4]/2,10,false),C_DOWEL,gMid);m.userData.rebar={num:4,D:60,kind:'wallAnchor',grade:'SD420W',provisional:true};list.push(m);
+}
+DX.forEach(x=>{
+ for(const top of [false,true]){const g=new THREE.CylinderGeometry(22,22,300,16);const h=mesh(g,0x111111,top?gTop:gBase);at(h,x,top?2150:350,0);(top?drillTop:drillBot).push(h);anchor(x,top,top?dowTop:dowBot);}
+});
+// drill bit
+const drillGeo=new THREE.CylinderGeometry(22,22,600,12);drillGeo.translate(0,300,0);
+const bitBot=mesh(drillGeo,0x6b7785,gMid,1,{metal:.6,rough:.4});
+const bitTop=mesh(drillGeo.clone(),0x6b7785,gMid,1,{metal:.6,rough:.4});bitTop.rotation.x=Math.PI;
+
+// joint zones
+function zone(x0,x1,y,color){const g=new THREE.BoxGeometry(x1-x0,240,330);const z=mesh(g,color,gMid,0.28);at(z,(x0+x1)/2,y,0);return z;}
+const zones={
+  dowel:[zone(-600,600,2000,0xd23cd2),zone(-600,600,500,0xd23cd2)],
+  free:[zone(-1325,-600,2000,0x20a8c8),zone(600,1325,2000,0x20a8c8),zone(-1325,-600,500,0x20a8c8),zone(600,1325,500,0x20a8c8)]
+};
+
+// WVT2 wall reinforcement: two curtains, #3 SD280W.
+const endBars=[],vBars=[],hBars=[];
+function wallBar(coords,kind,list){const m=bentBar(gMid,coords,3,WVT_D[3],C_BAR3,kind,list);m.userData.rebar.grade='SD280W';m.userData.rebar.provisional=true;return m;}
+// 11 vertical bars per curtain, 1580 overall, 75 end legs toward opposite curtain.
+for(const z of [-50,50])for(let i=0;i<11;i++){
+ const x=-1250+250*i, y0=460+DIA[3]/2,y1=2040-DIA[3]/2, zz=z-Math.sign(z)*(75-DIA[3]);
+ wallBar([[x,y0,zz],[x,y0,z],[x,y1,z],[x,y1,zz]],'wallVertical',vBars);
+}
+// Six horizontal bars per curtain, 2730 overall, 75 end legs.
+for(const z of [-40,40])for(let i=0;i<6;i++){
+ const y=625+250*i,x=1365-DIA[3]/2,zz=z-Math.sign(z)*(75-DIA[3]);
+ wallBar([[-x,y,zz],[-x,y,z],[x,y,z],[x,y,zz]],'wallHorizontal',hBars);
+}
+// Four straight interface bars in each direction; positions inferred from WVT2 elevation.
+for(const z of [-50,50]){
+ for(const y of [520,1980])wallBar([[-1325,y,z],[1325,y,z]],'wallInterfaceH',endBars);
+ for(const x of [-1305,1305])wallBar([[x,500,z],[x,2000,z]],'wallInterfaceV',endBars);
+}
+if(vBars.length!==22||hBars.length!==12||endBars.length!==8||dowTop.length!==5||dowBot.length!==5)throw Error('WVT2 count mismatch');
+// formwork
+const forms=[-1,1].map(s=>{const g=new THREE.BoxGeometry(2750,1500,18);g.translate(0,750,0);const f=mesh(g,0xb9874c,gMid,0.55);at(f,0,500,s*(75+12));return f;});
+// wall concrete
+const gWall=new THREE.BoxGeometry(2650,1500,150);gWall.translate(0,750,0);
+const wall=mesh(gWall,C_NEW,gMid);at(wall,0,500,0);
+
+/* ---------- surface coatings ----------
+   Coated field on the front face: left column (6 tag columns) + wall (48) + right column (6) = 60 across, 32 rows high.
+   Beam strips touch the wall/column coating:
+     foundation : its upward (top) face, in front of the wall and the columns
+     top beam   : above the columns -> beam front face; above the wall -> beam soffit (1 row) + beam front face (1 row) */
+function speckleCanvas(w,h,seed){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
+  x.fillStyle='#fafafa';x.fillRect(0,0,w,h);x.fillStyle='#111';const r=rng(seed);const n=Math.round(w*h*0.45/22);
+  for(let i=0;i<n;i++){x.beginPath();x.arc(r()*w,r()*h,1.3+r()*2.4,0,6.2832);x.fill();}return c;}
+function tagCanvas(cols,rows,cw,ch,seed){const c=document.createElement('canvas');c.width=cols*cw;c.height=rows*ch;const x=c.getContext('2d');
+  x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);const r=rng(seed);const m=Math.max(2,Math.floor(Math.min(cw,ch)*0.84/8));
+  const ox=Math.floor((cw-8*m)/2),oy=Math.floor((ch-8*m)/2);
+  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const X=i*cw+ox,Y=j*ch+oy;x.fillStyle='#000';x.fillRect(X,Y,8*m,8*m);x.fillStyle='#fff';
+    for(let a=0;a<6;a++)for(let b=0;b<6;b++)if(r()<0.5)x.fillRect(X+(a+1)*m,Y+(b+1)*m,m,m);}
+  return c;}
+function texOf(c,nearest){const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=maxAniso;t.wrapS=THREE.ClampToEdgeWrapping;
+  if(nearest)t.magFilter=THREE.NearestFilter;return t;}
+/* face: 'px'/'nx' (normal +x/-x, plane extends toward -z/+z from z), 'front' (normal +z), 'up' (normal +y, plane extends toward -z from z), 'down' (normal -y, extends toward +z from z) */
+function skin(parent,w,h,tex,x0,y0,z,face){const g=new THREE.PlaneGeometry(w,h);g.translate(w/2,h/2,0);
+  const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({map:tex,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));
+  if(face==='up')m.rotation.x=-Math.PI/2;else if(face==='down')m.rotation.x=Math.PI/2;
+  else if(face==='px')m.rotation.y=Math.PI/2;else if(face==='nx')m.rotation.y=-Math.PI/2;
+  parent.add(m);reg(m);at(m,x0,y0,z);return m;}
+function reveal(o,p){if(p<=0)return;o.visible=true;const e=Math.max(ease(p),1e-3);o.scale.x=e;o.material.map.repeat.x=e;}
+function revealSeq(list,p){list.forEach((o,i)=>reveal(o,stag(p,i,list.length,.45)));}
+const SPK=Math.min(1.4,maxTex/2650); let seed=100;   // canvas px per mm for speckle
+let DOT_MM=4;                                         // mean speckle diameter (mm)
+function speckleCanvasMM(wmm,hmm,sd){const w=Math.round(wmm*SPK),h=Math.round(hmm*SPK);const c=document.createElement('canvas');c.width=w;c.height=h;
+  const x=c.getContext('2d');x.fillStyle='#fafafa';x.fillRect(0,0,w,h);x.fillStyle='#111';const r=rng(sd);const r0=DOT_MM/2*SPK;
+  const n=Math.round(w*h*0.5/(Math.PI*r0*r0));
+  for(let i=0;i<n;i++){x.beginPath();x.arc(r()*w,r()*h,Math.max(0.5,r0*(0.75+0.5*r())),0,6.2832);x.fill();}return c;}
+const speckleMeshes=[];
+function coatA(parent,w,h,x0,y0,z,face){const sd=seed++;const m=skin(parent,w,h,texOf(speckleCanvasMM(w,h,sd)),x0,y0,z,face);m.userData.spk={w,h,sd};speckleMeshes.push(m);return m;}
+function rebuildSpeckle(){speckleMeshes.forEach(m=>{const k=m.userData.spk;m.material.map.image=speckleCanvasMM(k.w,k.h,k.sd);m.material.map.needsUpdate=true;});}
+const TPX=1.4; // canvas px per mm for tags
+function coatB(parent,w,h,cols,rows,x0,y0,z,face){const cw=Math.round(w/cols*TPX),ch=Math.round(h/rows*TPX);
+  return skin(parent,w,h,texOf(tagCanvas(cols,rows,cw,ch,seed++),true),x0,y0,z,face);}
+const ROW=1500/32;            // ~47 mm tag row pitch
+const XL=-1675,XW=-1325,XR=1325; // left column face, wall, right column face (x)
+// --- Option A: speckle ---
+const skA={
+  face:[coatA(gMid,350,1500,XL,500,178),coatA(gMid,2650,1500,XW,500,78),coatA(gMid,350,1500,XR,500,178)],
+  side:[coatA(gMid,100,1500,-1323,500,175,'px'),coatA(gMid,100,1500,1323,500,75,'nx')],
+  bot:[coatA(gBase,350,100,XL,503,275,'up'),coatA(gBase,2650,100,XW,503,175,'up'),coatA(gBase,350,100,XR,503,275,'up')],
+  top:[coatA(gTop,350,100,XL,2000,203),coatA(gTop,2650,125,XW,1997,75,'down'),coatA(gTop,2650,50,XW,2000,203),coatA(gTop,350,100,XR,2000,203)]
+};
+// --- Option B: AprilTags ---
+const skB={
+  face:[coatB(gMid,350,1500,6,32,XL,500,178),coatB(gMid,2650,1500,48,32,XW,500,78),coatB(gMid,350,1500,6,32,XR,500,178)],
+  side:[coatB(gMid,ROW,1500,1,32,-1323,500,75+ROW,'px'),coatB(gMid,ROW,1500,1,32,1323,500,75,'nx')],
+  bot:[coatB(gBase,350,2*ROW,6,2,XL,503,175+2*ROW,'up'),coatB(gBase,2650,2*ROW,48,2,XW,503,75+2*ROW,'up'),coatB(gBase,350,2*ROW,6,2,XR,503,175+2*ROW,'up')],
+  top:[coatB(gTop,350,2*ROW,6,2,XL,2000,203),coatB(gTop,2650,ROW,48,1,XW,1997,75,'down'),coatB(gTop,2650,ROW,48,1,XW,2000,203),coatB(gTop,350,2*ROW,6,2,XR,2000,203)]
+};
+
+// Option C: same physical coating footprints as A; B uses tag-pitch strips.
+let GRID_MM=50;
+const GRID_LINE_MM=1;
+function gridCanvas(w,h,pitch=GRID_MM){const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*SPK));c.height=Math.max(1,Math.round(h*SPK));const x=c.getContext('2d');x.scale(c.width/w,c.height/h);x.fillStyle='#fafafa';x.fillRect(0,0,w,h);x.strokeStyle='#222';x.lineWidth=GRID_LINE_MM;x.beginPath();for(let a=0;a<=w;a+=pitch){x.moveTo(a,0);x.lineTo(a,h);}for(let a=0;a<=h;a+=pitch){x.moveTo(0,h-a);x.lineTo(w,h-a);}x.stroke();return c;}
+const skC={};for(const [key,arr] of Object.entries(skA)){skC[key]=arr.map(a=>{const k=a.userData.spk;const m=new THREE.Mesh(a.geometry.clone(),new THREE.MeshLambertMaterial({map:texOf(gridCanvas(k.w,k.h)),polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));m.rotation.copy(a.rotation);a.parent.add(m);reg(m);at(m,a.position.x,a.position.y,a.position.z);m.userData.grid={w:k.w,h:k.h};return m;});}
+// C only: continuous beam front and two adjustable corner grid patches.
+function gridPatch(parent,w,h,x,y,z,face){
+ const m=skin(parent,w,h,texOf(gridCanvas(w,h)),x,y,z,face);
+ m.userData.grid={w,h};return m;
+}
+for(const i of [0,2,3]){const m=skC.top[i];m.parent.remove(m);REG.splice(REG.indexOf(m),1);m.geometry.dispose();m.material.map.dispose();m.material.dispose();}
+skC.top=[skC.top[1],gridPatch(gTop,3350,100,XL,2000,203,'front')];
+// Keep the full 100 x 100 mm footprint on each side; no internal fixed 50 mm seams.
+for(const x of [-1325,1225]) skC.bot.push(gridPatch(gBase,100,100,x,503,275,'up'));
+function rebuildGrid(){for(const m of Object.values(skC).flat()){const k=m.userData.grid;m.material.map.image=gridCanvas(k.w,k.h);m.material.map.needsUpdate=true;}}
+
+// D shares C grid meshes; markers are separate, attached to beam and wall/columns.
+const TAG_BITS=[["00000000", "00010000", "00110100", "00001010", "00001100", "01011100", "01010110", "00000000"], ["00000000", "01001000", "01011010", "00001100", "00011110", "01110100", "00110110", "00000000"], ["00000000", "00111000", "00010000", "01001000", "00000010", "00100100", "01110110", "00000000"], ["00000000", "00001100", "00100110", "01001010", "01110010", "01110000", "01001110", "00000000"], ["00000000", "00100010", "00000010", "00101000", "01111010", "00011110", "00101110", "00000000"], ["00000000", "00011010", "00111000", "01101010", "00110110", "01000110", "00011110", "00000000"], ["00000000", "01010000", "00100000", "01011100", "01001010", "00110100", "01000000", "00000000"], ["00000000", "00010100", "01110000", "00111010", "00010100", "00110000", "00010000", "00000000"], ["00000000", "01011010", "00101110", "01111100", "01110000", "01101010", "00001000", "00000000"], ["00000000", "00100110", "01000100", "00000100", "01101010", "01010010", "01001000", "00000000"], ["00000000", "00110000", "00111010", "01000100", "00101110", "01111000", "01011000", "00000000"], ["00000000", "01010100", "01100110", "00100010", "01010010", "01111110", "01111000", "00000000"], ["00000000", "00101100", "00101000", "01100100", "01001000", "00101110", "00000100", "00000000"], ["00000000", "01111100", "01000010", "01100000", "01011010", "00010110", "01000100", "00000000"], ["00000000", "01001010", "01111000", "00010010", "00010110", "01001010", "01100100", "00000000"], ["00000000", "00111010", "00110010", "00010100", "00001100", "00010010", "00010100", "00000000"], ["00000000", "00001110", "00010100", "01010110", "01111100", "01001100", "00110100", "00000000"], ["00000000", "00011000", "01000110", "00110110", "00111010", "01100000", "00101100", "00000000"], ["00000000", "01000100", "00001000", "01110010", "00100100", "00111110", "00101100", "00000000"], ["00000000", "00101010", "01101110", "00001100", "01010000", "01100010", "01111100", "00000000"], ["00000000", "01111010", "00100100", "01001000", "01001010", "01011100", "00000010", "00000000"], ["00000000", "00010110", "01001010", "01001110", "00011000", "00001100", "01000010", "00000000"], ["00000000", "00111110", "01110100", "00101100", "00010100", "01011000", "01100010", "00000000"], ["00000000", "01110100", "01101000", "00011000", "01110000", "00100110", "01110010", "00000000"], ["00000000", "00011100", "00100010", "00011110", "00101010", "00011010", "00001010", "00000000"], ["00000000", "01101010", "01110010", "01011000", "00110100", "00011100", "01101010", "00000000"], ["00000000", "00000110", "00111110", "01011110", "01001110", "00110100", "00011010", "00000000"], ["00000000", "00101110", "00011010", "00111100", "01000000", "00011000", "00111010", "00000000"], ["00000000", "01011100", "00111000", "01000110", "01101110", "01010010", "00010110", "00000000"], ["00000000", "00100010", "01010010", "01000010", "01111100", "00000010", "01010110", "00000000"], ["00000000", "00110110", "01000000", "01100010", "00111010", "00101000", "01001110", "00000000"], ["00000000", "00101100", "01111000", "00101010", "01001110", "01011100", "01101000", "00000000"], ["00000000", "00001110", "01001100", "00011000", "00000100", "01011110", "00000100", "00000000"], ["00000000", "01000100", "01011000", "00111110", "00100000", "00100010", "01010100", "00000000"], ["00000000", "01010010", "01001010", "01111110", "01000100", "00011000", "01001100", "00000000"], ["00000000", "00101010", "00000000", "00000110", "01010110", "00110000", "00101100", "00000000"], ["00000000", "01111010", "01110100", "00000010", "01001100", "01000000", "01101100", "00000000"], ["00000000", "00010110", "00111010", "00000100", "01011110", "01101110", "01101100", "00000000"], ["00000000", "00011100", "01110010", "01100100", "01101100", "00000100", "01100010", "00000000"], ["00000000", "01010110", "00101100", "01010000", "00111000", "01010110", "01110010", "00000000"]];
+let TAG_COUNT=5;
+const dTags=[];
+function tagTexture(id){const c=document.createElement('canvas');c.width=c.height=100;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,100,100);x.fillStyle='#000';TAG_BITS[id].forEach((r,j)=>[...r].forEach((v,i)=>{if(v==='0')x.fillRect(10+i*10,10+j*10,10,10);}));return texOf(c,true);}
+for(let row=0;row<2;row++)for(let i=0;i<8;i++){
+ const m=skin(row?gMid:gTop,100,100,tagTexture(row*8+i),0,row?500:2000,row?79:204,'front');
+ dTags.push(m);
+}
+// Both rows share x coordinates; lower row is on the vertical wall/column faces.
+function dTagPosition(row,i,n=TAG_COUNT){
+ const edge=1375;
+ const center=-edge+2*edge*i/(n-1);
+ const endpoint=i===0||i===n-1;
+ return [center-50,row?500:2000,row?(endpoint?179:79):204];
+}
+function layoutDTags(){for(let row=0;row<2;row++)for(let i=0;i<8;i++){
+ const m=dTags[row*8+i];
+ at(m,...dTagPosition(row,Math.min(i,TAG_COUNT-1)));
+}}
+layoutDTags();
+// Four trihedral junctions: 100 mm patches with 80 mm tags and 10 mm white borders.
+const extraDTagSpecs=[
+ {id:16,surface:'wall_front',origin:[1225,500,79],face:'front',parent:gMid},
+ {id:17,surface:'right_column_inner',origin:[1322,500,75],face:'nx',parent:gMid},
+ {id:18,surface:'foundation_top_right',origin:[1225,504,175],face:'up',parent:gBase},
+ {id:19,surface:'wall_front_lower_left',origin:[-1325,500,79],face:'front',parent:gMid},
+ {id:20,surface:'left_column_inner_lower',origin:[-1322,500,175],face:'px',parent:gMid},
+ {id:21,surface:'foundation_top_left',origin:[-1325,504,175],face:'up',parent:gBase},
+ {id:22,surface:'wall_front_upper_left',origin:[-1325,1900,79],face:'front',parent:gMid},
+ {id:23,surface:'left_column_inner_upper',origin:[-1322,1900,175],face:'px',parent:gMid},
+ {id:24,surface:'beam_soffit_left',origin:[-1325,1996,75],face:'down',parent:gTop},
+ {id:25,surface:'wall_front_upper_right',origin:[1225,1900,79],face:'front',parent:gMid},
+ {id:26,surface:'right_column_inner_upper',origin:[1322,1900,75],face:'nx',parent:gMid},
+ {id:27,surface:'beam_soffit_right',origin:[1225,1996,75],face:'down',parent:gTop}
+];
+const extraDTags=extraDTagSpecs.map(k=>skin(k.parent,100,100,tagTexture(k.id),...k.origin,k.face));
+// Horizontal counterparts of interior front-row tags; corner tags remain separate.
+const horizontalDTags=[];
+function horizontalDTagSpecs(n=TAG_COUNT){
+ const specs=[];
+ for(let row=0;row<2;row++)for(let i=1;i<n-1;i++){
+  const x=dTagPosition(row,i,n)[0];
+  specs.push({id:28+row*6+i-1,surface:row?'foundation_top_middle':'beam_soffit_middle',origin:[x,row?504:1996,row?175:75],face:row?'up':'down',row,i,corresponding_id:row*8+i});
+ }
+ return specs;
+}
+for(let row=0;row<2;row++)for(let j=0;j<6;j++){
+ horizontalDTags.push(skin(row?gBase:gTop,100,100,tagTexture(28+row*6+j),0,row?504:1996,row?175:75,row?'up':'down'));
+}
+function layoutHorizontalDTags(){for(const k of horizontalDTagSpecs())at(horizontalDTags[k.id-28],...k.origin);}
+layoutHorizontalDTags();
+function showDTags(p=1){horizontalDTags.forEach((m,i)=>{if(i%6<TAG_COUNT-2)reveal(m,p);});dTags.forEach((m,i)=>{if(i%8<TAG_COUNT)reveal(m,p);});extraDTags.forEach(m=>reveal(m,p));}
+const coatingSets={A:skA,B:skB,C:skC,D:skC};
+/* ---------- cameras: 2 main + 2 spares (~150 mm outside each) in front, 1 rear camera centred ---------- */
+const rig=[];
+function camUnit(x,zc,dir,main,frustZ){
+  const body=mesh(new THREE.BoxGeometry(110,90,150),main?0x2a2f37:0x56606c,gBase,1,{rough:.5});at(body,x,1250,zc);rig.push(body);
+  const lg=new THREE.CylinderGeometry(30,30,70,20);lg.rotateX(Math.PI/2);const lens=mesh(lg,0x111418,gBase,1,{rough:.3,metal:.4});at(lens,x,1250,zc-dir*110);rig.push(lens);
+  const pole=mesh(new THREE.CylinderGeometry(12,12,1205,8),0x55606e,gBase);at(pole,x,602,zc);rig.push(pole);
+  if(frustZ!==undefined){const pts=[];const o=new THREE.Vector3(x,1250,zc-dir*145);
+    [[-1850,380],[1850,380],[1850,2120],[-1850,2120]].forEach(([a,b])=>{pts.push(o.clone(),new THREE.Vector3(a,b,frustZ));});
+    const ln=new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0x2f6fb0,transparent:true,opacity:.6}));gBase.add(ln);reg(ln,.6);rig.push(ln);}
+}
+camUnit(-450,4300,1,true,80);camUnit(450,4300,1,true,80);
+camUnit(-600,4300,1,false);camUnit(600,4300,1,false);
+camUnit(0,-4300,-1,true,-80);
+
+/* ---------- loading setup ---------- */
+const load=[];
+const rwall=mesh(new THREE.BoxGeometry(500,3200,1600),0x8b95a3,gBase,0.35);at(rwall,3850,1500,0);load.push(rwall);
+const acG=new THREE.CylinderGeometry(120,120,800,24);acG.rotateZ(Math.PI/2);
+const actBody=mesh(acG,0x3a6ea5,gBase,1,{metal:.4,rough:.4});at(actBody,3200,2300,0);load.push(actBody);
+const rodG=new THREE.CylinderGeometry(55,55,1,16);rodG.translate(0,0.5,0);
+const rod=mesh(rodG,0xb8c2cc,gBase,1,{metal:.7,rough:.3});rod.rotation.z=Math.PI/2;at(rod,2800,2300,0);load.push(rod);
+const plate=mesh(new THREE.BoxGeometry(40,500,380),0x3a6ea5,gTop,1,{metal:.4});at(plate,2146,2300,0);load.push(plate);
+
+/* ================= labels ================= */
+const labelsEl=document.getElementById('labels');
+const LABELS={};
+function label(id,zh,en,parent,x,y,z){const el=document.createElement('div');el.className='lab';el.innerHTML=zh+'<small>'+en+'</small>';labelsEl.appendChild(el);
+  LABELS[id]={el,parent,pos:new THREE.Vector3(x,y,z),a:0};}
+function lab(id,a,ctx){if(ctx.cur&&a>0)LABELS[id].a=Math.max(LABELS[id].a,a);}
+label('lift','4-#11 吊環（尺寸暫定）','4 #11 lifting loops (indicative dimensions)',gBase,-1500,680,500);
+label('m18','8-M18 螺桿 Ø18 × 325','8 M18 rods, Ø18 × 325',gTop,1500,2710,90);
+label('found','基礎梁 寬4500×深1500×高500','Foundation beam, W×D×H',gBase,-1900,520,700);
+label('fpvc','Ø100 PVC 套管 ×10','10 Ø100 PVC sleeves',gBase,2000,520,500);
+label('anc','錨定鋼棒 Ø50＋六角螺帽＋方形墊片','Ø50 anchor rod + hex nut + square washer',gBase,1000,640,500);
+label('ancS','鋼棒突出盡量短，減少遮蔽','Keep rod stub short: less occlusion',gBase,0,640,500);
+label('col','柱 寬 350','Column, 350 wide',gMid,-1500,1800,175);
+label('beam','上梁 寬4250×高600×深400','Top beam, W×H×D',gTop,-1200,2620,0);
+label('bpvc','Ø60 PVC 套管 ×9','9 Ø60 PVC sleeves',gTop,1740,2380,210);
+label('rigidT','幾乎剛性','Nearly rigid',gTop,600,2620,0);
+label('rigidB','幾乎剛性','Nearly rigid',gBase,600,520,750);
+label('nowall','尚無牆','No wall yet',gMid,0,1250,0);
+label('oldbar','F2/F3 配筋：296 支','F2/F3 reinforcement: 296 bars',gTop,-1000,2080,150);
+label('holes','錨定孔 5 處 @250','5 holes @ 250 mm',gBase,0,520,0);
+label('dowels','#4 U 型錨定筋（上下各 5 支）','#4 U anchors, 5 top + 5 bottom',gMid,0,1450,0);
+label('zD','植筋區','Dowel zone',gMid,0,2130,170);
+label('zF1','無植筋區','No-dowel zone',gMid,-1010,2130,170);
+label('zF2','無植筋區','No-dowel zone',gMid,1010,640,170);
+label('end4','#3 介面錨定筋 8 支','8 #3 interface bars',gMid,-1215,1960,50);
+label('v3','#3 縱筋 @250 雙層','V #3 @250, 2 layers',gMid,-500,1300,50);
+label('gap','端部 75 mm 彎鉤','75 mm end hooks',gMid,300,1950,50);
+label('h3','#3 橫筋 @250','H #3 @250',gMid,700,1610,50);
+label('form','模板','Formwork',gMid,-1000,1700,90);
+label('conc','新灌混凝土 牆深 150','New concrete, wall depth 150',gMid,0,1250,80);
+label('spW','牆＋兩柱 正面散斑','Speckle on wall + both columns',gMid,-700,1500,80);
+label('spT','上梁：牆段＝底面＋正面','Top beam above wall: soffit + front',gTop,700,2060,205);
+label('spTc','上梁：柱段＝正面','Top beam above column: front face',gTop,1500,2110,205);
+label('spS','柱側面（鄰牆）散斑 100 mm','Column side face next to wall, 100 mm',gMid,-1323,1900,140);
+label('tgS','柱側面鄰牆 1 行 × 32','Column side face: 1 column × 32 tags',gMid,-1323,1900,100);
+label('spArea','散斑總面積 ≈ 6.19 m²','Total speckle area ≈ 6.19 m²',gMid,0,1250,80);
+label('spB','基礎梁頂面 0.1 m','Foundation top face, 0.1 m',gBase,700,505,130);
+label('cams','主相機 ×2','2 main cameras',gBase,0,1330,4300);
+label('camsS','備用相機（外側約 150 mm）','Spare camera, ~150 mm outside',gBase,-650,1330,4300);
+label('camR','背面相機（置中）','Rear camera, centred',gBase,0,1330,-4300);
+label('tgW','32 列 × 60 行＝1920','32 rows × 60 columns',gMid,0,2050,80);
+label('tgCL','左柱 6 行','Left column: 6',gMid,-1500,1500,180);
+label('tgWW','牆 48 行','Wall: 48',gMid,-400,1500,80);
+label('tgCR','右柱 6 行','Right column: 6',gMid,1500,1500,180);
+label('tgT','上梁 2 × 60：牆段＝底面 1 排＋正面 1 排','Top beam 2 × 60: above wall, 1 soffit row + 1 front row',gTop,300,2060,205);
+label('tgTc','柱段＝正面 2 排','Above column: 2 front rows',gTop,1500,2100,205);
+label('tgB','基礎梁頂面 2 × 60','Foundation top face, 2 × 60',gBase,700,505,130);
+label('tgTot','共 2224 個（≤ 2320 編號）','Total 2224 tags (≤ 2320 IDs)',gMid,0,1250,80);
+label('tgZoom','每個標記有唯一編號','Each tag has a unique ID',gMid,-1150,1750,80);
+label('act','↔ 反覆側推','Cyclic push–pull',gBase,3200,2480,0);
+label('exag','變形放大顯示','Deformation exaggerated',gMid,0,1250,80);
+
+/* ================= camera control ================= */
+const CV={th:0.55,ph:1.17,r:9800,t:new THREE.Vector3(0,1150,0)};
+let tween=null;
+function applyCam(){const asp=cam.aspect;const fit=Math.max(1,1.55/asp);const r=CV.r*fit;const s=Math.sin(CV.ph);
+  cam.position.set(CV.t.x+r*s*Math.sin(CV.th),CV.t.y+r*Math.cos(CV.ph),CV.t.z+r*s*Math.cos(CV.th));cam.up.set(0,s>=0?1:-1,0);cam.lookAt(CV.t);}
+function camTo(c,instant){if(!c)return;const to={th:c[0],ph:c[1],r:c[2],t:new THREE.Vector3(c[3],c[4],c[5])};
+  if(instant){CV.th=to.th;CV.ph=to.ph;CV.r=to.r;CV.t.copy(to.t);tween=null;return;}
+  const wrap=a=>{a=(a+Math.PI)%(2*Math.PI);if(a<0)a+=2*Math.PI;return a-Math.PI;};
+  CV.ph=wrap(CV.ph);if(CV.ph<0){CV.ph=-CV.ph;CV.th+=Math.PI;}  // same viewpoint, phi in [0,pi]
+  CV.th=to.th+wrap(CV.th-to.th);
+  tween={from:{th:CV.th,ph:CV.ph,r:CV.r,t:CV.t.clone()},to,k:0};}
+function stepTween(dt){if(!tween)return;tween.k=Math.min(1,tween.k+dt/1.6);const e=ease(tween.k),f=tween.from,t=tween.to;
+  CV.th=f.th+(t.th-f.th)*e;CV.ph=f.ph+(t.ph-f.ph)*e;CV.r=f.r+(t.r-f.r)*e;CV.t.lerpVectors(f.t,t.t,e);if(tween.k>=1)tween=null;}
+const ptrs=new Map();let pinch0=0;
+canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});tween=null;
+  if(ptrs.size===2){const a=[...ptrs.values()];pinch0=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);}});
+canvas.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;const p=ptrs.get(e.pointerId);const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
+  if(ptrs.size===1){CV.th-=dx*0.006;CV.ph-=dy*0.006;}
+  else if(ptrs.size===2){const a=[...ptrs.values()];const d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);if(pinch0>0){CV.r=Math.max(1500,Math.min(22000,CV.r*pinch0/d));}pinch0=d;}});
+const endPtr=e=>{ptrs.delete(e.pointerId);pinch0=0;};
+canvas.addEventListener('pointerup',endPtr);canvas.addEventListener('pointercancel',endPtr);
+canvas.addEventListener('wheel',e=>{e.preventDefault();tween=null;CV.r=Math.max(1500,Math.min(22000,CV.r*Math.exp(e.deltaY*0.001)));},{passive:false});
+
+/* ================= shared per-frame state ================= */
+let frameAlpha=1, drift=0, rebarOverride=false;
+function loadingDraw(p,ctx){
+  if(p<=0)return;
+  load.forEach(o=>show(o));
+  const amp=170*(0.3+0.7*p);           // visual mm, exaggerated
+  drift=amp*Math.sin(2*Math.PI*3*p);
+  lab('act',1,ctx);lab('exag',sub(p,0,.1),ctx);
+}
+
+
+/* ---------- Stage 7 comparison data (rows revealed one per step) ---------- */
+const CMP=[
+ {k:['量測成果','Output'],
+  a:['＋ 全域連續的位移與應變場，可看出裂縫與接合處應變集中','+ Full-field, continuous displacement and strain; cracks and strain concentration at joints are visible'],
+  b:['－ 離散點位移（每個 tag 4 個角點），應變解析度約等於 tag 間距（47–58 mm）','− Displacement at discrete points (4 corners per tag); strain resolution ≈ tag pitch (47–58 mm)'],
+  say:{en:'First, the output. Speckle gives a full-field, continuous map of displacement and strain, so cracks and strain concentration at the joints can be seen. AprilTags give displacement only at discrete points, the four corners of each tag, so the strain resolution is about the tag spacing.',
+       zh:'第一，量測成果。散斑可得到全域連續的位移與應變場，能看出裂縫與接合處的應變集中。AprilTag 只在離散點上有位移，也就是每個標記的四個角點，應變解析度約等於標記間距。'}},
+ {k:['裂縫、剝落、大變形','Cracks, spalling, large drift'],
+  a:['－ 裂縫張開或混凝土剝落處失去相關性；後期大位移圈數可能需重新起始','− Correlation is lost where cracks open or concrete spalls; late large-drift cycles may need re-initialisation'],
+  b:['＋ 每個 tag 獨立辨識；剝落只損失該處 tag，大位移時仍可追蹤到破壞','+ Each tag is found on its own; spalling loses only local tags; tracking can continue to failure'],
+  say:{en:'Second, damage. With speckle, correlation is lost where cracks open wide or concrete spalls, and the late cycles may need re-initialisation. Each AprilTag is detected on its own, so spalling only loses the tags in that area, and tracking can continue to failure.',
+       zh:'第二，損傷。散斑在裂縫張開或混凝土剝落處會失去相關性，後期大位移圈數可能需要重新起始。AprilTag 每個標記獨立辨識，剝落只損失該處標記，可一路追蹤到破壞。'}},
+ {k:['遮蔽','Occlusion'],
+  a:['－ 被錨定鋼棒、線材或人員遮住處無資料，追蹤可能中斷','− No data behind anchor rods, cables or people; tracking may break'],
+  b:['＋ 唯一編號：被遮住的 tag 再出現時自動接回','+ Unique IDs: a hidden tag is picked up again when it reappears'],
+  say:{en:'Third, occlusion by anchor rods, cables or people. Speckle has no data in blocked areas, and tracking may break. A blocked AprilTag is simply missing, and it is picked up again by its ID when it reappears.',
+       zh:'第三，遮蔽。被錨定鋼棒、線材或人員擋住時，散斑在遮蔽區沒有資料，追蹤可能中斷；AprilTag 被擋住只是暫時缺少，再出現時可依編號自動接回。'}},
+ {k:['多面與多相機','Several faces, several cameras'],
+  a:['－ 柱側面、梁底面、基礎梁頂面不共面；子區不能跨越稜角，需分面分析；更換相機需重新校正','− Faces are not coplanar; subsets cannot cross edges, so each face is analysed alone; a camera change needs recalibration'],
+  b:['＋ 各面 tag 編號已知，跨面、跨相機對應容易；切換備用相機較簡單','+ Tag IDs on every face are known, so matching across faces and cameras is easy; switching to a spare camera is simpler'],
+  say:{en:'Fourth, several faces and cameras. The column sides, the beam soffit and the foundation top are not in one plane. DIC subsets cannot cross the edges, so each face is analysed alone, and a camera change needs new calibration. With tags, every ID is known, so matching across faces and cameras, including the spare cameras, is easier.',
+       zh:'第四，多面與多相機。柱側面、梁底面與基礎梁頂面不在同一平面，DIC 子區不能跨越稜角，需分面分析，更換相機也要重新校正。AprilTag 每個編號已知，跨面、跨相機的對應較容易，切換備用相機也較簡單。'}},
+ {k:['現場準備','Preparation'],
+  a:['＋ 約 6.19 m² 底漆加噴點，快速、便宜；－ 斑點大小要配合像素尺寸，品質靠經驗','+ About 6.19 m² of base paint and speckle: fast and cheap; − speckle size must suit the pixel size; quality depends on skill'],
+  b:['－ 需列印、黏貼 2224 個 tag 並記錄每個編號位置；表面要清潔，梁底面黏貼費工','− 2224 tags to print, stick and map by ID; the surface must be clean; soffit work is slow'],
+  say:{en:'Fifth, preparation. Speckle covers about 6.19 square metres with base paint and dots. It is fast and cheap, but the dot size must suit the camera pixel size. AprilTags need 2224 tags to be printed, stuck on a clean surface, and mapped by ID, and work on the soffit is slow.',
+       zh:'第五，現場準備。散斑約 6.19 平方公尺，上底漆再噴點，快速又便宜，但斑點大小要配合相機像素。AprilTag 需列印並黏貼 2224 個標記，表面要清潔，還要記錄每個編號的位置，梁底面的黏貼也較費工。'}},
+ {k:['運算與精度','Computing and precision'],
+  a:['＋ 資料點密集，平均後雜訊低；－ 計算量大','+ Dense data, low noise after averaging; − heavy computation'],
+  b:['＋ 偵測快速（如 OpenCV ArUco 模組）；－ 角點精度取決於 tag 在影像中的像素大小','+ Fast detection (e.g. OpenCV ArUco module); − corner precision depends on tag size in pixels'],
+  say:{en:'Sixth, computing and precision. DIC data are dense, so noise is low after averaging, but the computation is heavy. Tag detection is fast, for example with the OpenCV ArUco module, but corner precision depends on how many pixels each tag covers in the image.',
+       zh:'第六，運算與精度。DIC 資料點密集，平均後雜訊低，但計算量大。AprilTag 偵測快速，例如使用 OpenCV 的 ArUco 模組，但角點精度取決於標記在影像中的像素大小。'}},
+ {k:['較適合','Best when'],
+  a:['需要接合處與牆面的詳細應變場','Detailed strain fields at the joints and on the wall are needed'],
+  b:['需要穩健、可追蹤到破壞的點位移與接合面錯動','Robust point displacements and joint slip, tracked to failure, are needed'],
+  say:{en:'In short, speckle suits detailed strain fields, and AprilTags suit robust tracking of displacement and joint slip up to failure. The two methods can also be combined.',
+       zh:'總結來說，散斑適合取得詳細的應變場；AprilTag 適合穩健地追蹤點位移與接合面錯動直到破壞。兩種方法也可以考慮併用。'}}
+];
+const gridComparison=[['規則交點位移；間距25–50 mm','Grid intersections; 25–50 mm pitch'],['裂縫及剝落可能中斷網格；大位移可能錯配','Cracks and spalling interrupt lines; large motion may cause mismatches'],['無唯一編號，遮蔽後需重新確認對應','No unique IDs; correspondence must be checked after occlusion'],['各面需獨立校正及對應','Calibrate and match each face separately'],['白底黑線；需控制間距與線寬','White base and black lines; control pitch and line width'],['較密網格需足夠像素與較小影像間位移','Dense grids need sufficient pixels and small inter-frame movement'],['規則取樣與裂縫觀察；須驗證追蹤精度','Regular sampling and crack observation; validate tracking accuracy']];
+CMP.forEach((r,i)=>{r.c=gridComparison[i];r.say.zh+=' 方案 C：'+r.c[0]+'。';r.say.en+=' Option C: '+r.c[1]+'.';});
+const hybridComparison=[['網格交點與標記角點','Grid intersections and tag corners'],['局部遮蔽仍可利用其他量測點','Complementary points under local occlusion'],['標記有唯一 ID；網格仍需對應','Unique tag IDs; grid matching still needed'],['上下排分屬上梁及牆柱底部','Rows attached to beam and wall/column base'],['規則網格加正面及水平面標記','Grid plus front and horizontal tag rows'],['需驗證兩種追蹤精度','Validate both tracking methods'],['接合區位移及網格場量測','Joint-region displacement and grid field measurement']];
+CMP.forEach((r,i)=>{r.d=hybridComparison[i];r.say.zh+=' 方案 D：'+r.d[0]+'。';r.say.en+=' Option D: '+r.d[1]+'.';});
+const cmpEl=document.getElementById('cmp');
+cmpEl.innerHTML='<h3>此案四方案比較　Four coating options</h3><table><thead><tr><th>項目 Item</th><th>方案 A：DIC 散斑 Option A: DIC speckle</th><th>方案 B：AprilTag Option B: AprilTags</th><th>方案 C：規則網格 Option C: Regular grid</th><th>方案 D：網格＋AprilTag</th></tr></thead><tbody>'+
+  CMP.map(r=>{const cell=(x)=>{const hp=x[0].includes('＋'),hc=x[0].includes('－');const cls=hp&&!hc?'pro':(hc&&!hp?'con':'');return '<td class="'+cls+'">'+x[0]+'<small>'+x[1]+'</small></td>';};
+    return '<tr><td>'+r.k[0]+'<small>'+r.k[1]+'</small></td>'+cell(r.a)+cell(r.b)+cell(r.c)+cell(r.d)+'</tr>';}).join('')+'</tbody></table>';
+const cmpRows=[...cmpEl.querySelectorAll('tbody tr')];
+let cmpShow=0,cmpCur=-1,cmpKey='';
+
+/* ---------- Stage 8: camera simulator state ----------
+   Approximate intrinsics from public specs (not a calibration):
+   GoPro HERO12 Black photo 5568x4872 (8:7), ~156 deg diagonal FOV in Wide
+     -> equidistant fisheye f = half-diagonal / half-angle = 3699 px / 1.361 rad ~ 2720 px
+   DJI Osmo Action 5 Pro: 155 deg FOV on 7296x5472 (4:3) -> f ~ 4560/1.353 ~ 3370 px;
+     8000x4512 (16:9) photo assumed = same optics rescaled x(8000/7296) -> f ~ 3700 px
+   Linear (rectilinear) modes: rough guess, horizontal FOV ~ 90 deg -> f ~ W/2            */
+const CAMS={gopro:{name:'GoPro HERO12 Black',W:5568,H:4872,fish:2720,pin:2784},
+            dji:{name:'DJI Osmo Action 5 Pro',W:8000,H:4512,fish:3700,pin:4000}};
+const SIM={model:'gopro',lens:'fish',ori:'L',coat:'A',noise:3,blur:0,f:2720,
+  pos:new THREE.Vector3(-450,1250,4300),yaw:Math.atan2(450,4300),pitch:0,dirty:true,busy:false};
+/* ================= STAGES (data-driven timeline) =================
+   each step: dur (s at 1x), cam [theta, phi, r, tx, ty, tz] (optional),
+   say {en, zh} (used for narration and captions), draw(p, ctx)            */
+const OVER=[0.55,1.17,9800,0,1150,0];
+const STAGES=[
+{ title:{zh:'RC 空構架',en:'Bare RC frame'}, steps:[
+  {dur:7,cam:[0.6,1.12,10500,0,900,0],
+   say:{en:'Stage 1. We first build the existing reinforced-concrete frame. The foundation beam is 4.5 m wide, 1.5 m deep and 0.5 m high. Ten PVC sleeves, five in front of the wall and five behind it, are used to anchor it to the strong floor. Four #11 lifting loops are shown with indicative dimensions.',
+        zh:'第一階段：先建造既有的 RC 空構架。基礎梁寬 4.5 公尺、深 1.5 公尺、高 0.5 公尺，預埋 10 個 PVC 套管，牆前 5 個、牆後 5 個，用來錨定在反力地板上。另配置四支 #11 吊環，尺寸暫定。'},
+   draw(p,c){growY(found,sub(p,0,.6));fHoles.forEach(h=>show(h,sub(p,.55,.8)));lab('found',sub(p,.3,.5),c);lab('fpvc',sub(p,.7,.85),c);liftingLoops.forEach(o=>show(o,sub(p,.6,.85)));lab('lift',sub(p,.75,.9),c);}},
+  {dur:9,cam:[0.45,1.2,4200,1000,500,300],
+   say:{en:'Steel anchor rods pass through the sleeves into the strong floor. Each is fixed with a square washer plate and a hexagonal nut. The rod should stick out above the nut as little as possible, so it blocks less of the camera view.',
+        zh:'鋼棒穿過套管錨入反力地板，以方形墊片和六角螺帽固定。鋼棒突出螺帽的長度要盡量短，以減少對影像量測的遮蔽。'},
+   draw(p,c){aRod.forEach((o,i)=>{const q=ease(stag(sub(p,0,.5),i,10,.4));if(q>0){show(o);o.position.y=(1-q)*900;}});
+     aPlate.forEach((o,i)=>show(o,stag(sub(p,.45,.7),i,10,.5)));aNut.forEach((o,i)=>{const q=stag(sub(p,.6,.85),i,10,.5);if(q>0){show(o,q);o.position.y=547.5+(1-ease(q))*120;}});
+     lab('anc',sub(p,.5,.65),c);lab('ancS',sub(p,.8,.9),c);}},
+  {dur:5,cam:[0.55,1.17,9800,0,1150,0],
+   say:{en:'Two 350 × 350 mm columns, spaced 3000 mm centre to centre, are 1.5 m high above the foundation.',zh:'兩根 350 × 350 mm 的柱，中心距 3000 mm，淨高 1.5 公尺。'},
+   draw(p,c){cols.forEach((o,i)=>growY(o,stag(p,i,2,.7)));lab('col',sub(p,.6,.8),c);}},
+  {dur:6,
+   say:{en:'The top beam is 4.25 m wide, 0.6 m high and 0.4 m deep. Its nine Ø60 horizontal PVC sleeves are used to connect the loading device. Eight M18 rods, 325 mm long, project 100 mm above the beam.',
+        zh:'上梁寬 4.25 公尺、高 0.6 公尺、深 0.4 公尺，9 個內徑 60 mm 的水平 PVC 套管用來連接加載設備。梁頂另預埋八支 M18 螺桿，長 325 mm，突出 100 mm。'},
+   draw(p,c){const e=ease(sub(p,0,.6));show(beam,Math.max(e,.02));beam.position.y=2300+(1-e)*900;bHoles.forEach(h=>{show(h,sub(p,.6,.75));});
+     m18Rods.forEach(o=>{show(o,sub(p,.6,.85));o.position.y=o.userData.home.y+(1-e)*900;});lab('m18',sub(p,.75,.9),c);lab('beam',sub(p,.5,.65),c);lab('bpvc',sub(p,.7,.85),c);}},
+  {dur:6,cam:[-0.45,1.2,9800,0,1250,0],
+   say:{en:'The top and bottom beams are far stiffer than the wall, so they act as nearly rigid boundaries. The frame has no wall yet.',
+        zh:'上梁與基礎梁的勁度遠大於牆，可視為幾乎剛性的邊界。此時構架內還沒有牆。'},
+   draw(p,c){lab('rigidT',sub(p,.1,.25),c);lab('rigidB',sub(p,.1,.25),c);lab('nowall',sub(p,.4,.55),c);}}
+]},
+{ title:{zh:'植筋',en:'Post-installed dowels'}, steps:[
+  {dur:7,cam:[0.5,1.25,7600,0,1250,0],
+   say:{en:'Stage 2: post-installed dowels. In real retrofits, holes must be drilled into existing beams, and the hole positions must avoid the existing bars. Here the old concrete is made see-through to show the 296 bars specified in F2 and F3.',
+        zh:'第二階段：植筋。實際補強時必須在既有梁上鑽孔，鑽孔位置要與既有鋼筋錯開。這裡把舊混凝土透明化，顯示依 F2、F3 圖面配置的 296 支鋼筋。'},
+   draw(p,c){frameAlpha=1-0.72*ease(sub(p,0,.5));lab('oldbar',sub(p,.5,.65),c);}},
+  {dur:8,cam:[0.35,1.3,5200,0,1250,0],
+   say:{en:'Five anchor holes at 250 mm pitch are shown at each interface; drilling details are provisional.',
+        zh:'上下介面各示意 5 個錨定孔，間距 250 mm；鑽孔細節待確認。'},
+   draw(p,c){
+     const n=DX.length;let active=-1;
+     for(let i=0;i<n;i++){const q=sub(p,i/n,(i+1)/n);if(q>0){drillBot[i].visible=true;drillBot[i].scale.y=Math.max(1e-3,Math.min(1,q*1.6));drillTop[i].visible=true;drillTop[i].scale.y=Math.max(1e-3,Math.min(1,q*1.6));}if(q>0&&q<1)active=i;}
+     if(active>=0){const q=sub(p,active/n,(active+1)/n);const d=Math.sin(Math.PI*q)*300;
+       bitBot.visible=true;bitBot.position.set(DX[active],500-d,0);bitTop.visible=true;bitTop.position.set(DX[active],2000+d,0);}
+     lab('holes',sub(p,.15,.3),c);}},
+  {dur:7,
+   say:{en:'Number 4 dowels are bonded into the holes. Five asymmetric U anchors are shown at each interface.',
+        zh:'將 #4 鋼筋錨入孔中完成植筋。上下介面各配置 5 支不等腿 U 型錨定筋。'},
+   draw(p,c){drillTop.concat(drillBot).forEach(h=>h.visible=false);dowBot.forEach((o,i)=>show(o,stag(p,i,5,.4)));dowTop.forEach((o,i)=>show(o,stag(p,i,5,.4)));lab('dowels',sub(p,.6,.75),c);}},
+  {dur:8,cam:[0.3,1.22,7400,0,1250,0],
+   say:{en:'So each joint has a dowel zone in the middle and no-dowel zones on both sides. These joints are the main targets of the image measurement.',
+        zh:'因此每個接合面都有中段的植筋區，以及兩側的無植筋區。這些接合面就是影像量測的重點。'},
+   draw(p,c){if(!c.cur)return;zones.dowel.forEach(z=>show(z,sub(p,0,.25)));zones.free.forEach(z=>show(z,sub(p,.3,.55)));
+     lab('zD',sub(p,.1,.25),c);lab('zF1',sub(p,.4,.55),c);lab('zF2',sub(p,.4,.55),c);}}
+]},
+{ title:{zh:'牆筋',en:'Wall reinforcement'}, steps:[
+  {dur:6,cam:[0.55,1.2,7600,0,1250,0],
+   say:{en:'Stage 3: wall reinforcement, in two layers. The wall is 150 mm deep. Eight straight #3 interface bars are installed.',
+        zh:'第三階段：牆筋。牆深 150 mm，配置雙層鋼筋。配置 8 支 #3 直線介面錨定筋。'},
+   draw(p,c){endBars.forEach((o,i)=>show(o,stag(p,i,endBars.length,.5)));lab('end4',sub(p,.6,.75),c);}},
+  {dur:8,cam:[0.25,1.25,6400,0,1300,0],
+   say:{en:'Twenty-two #3 vertical bars at 250 mm pitch have 75 mm end hooks.',
+        zh:'#3 縱筋間距 20 公分。縱筋上下端端部 75 mm 彎鉤，並未錨入既有構架。'},
+   draw(p,c){vBars.forEach((o,i)=>show(o,stag(sub(p,0,.7),i,vBars.length,.3)));lab('v3',sub(p,.4,.55),c);lab('gap',sub(p,.7,.85),c);}},
+  {dur:8,cam:[0.7,1.2,7800,0,1250,0],
+   say:{en:'Twelve horizontal #3 bars at 250 mm spacing complete the mesh. How these wall bars are anchored is the variable between the two specimens.',
+        zh:'再配置 12 支間距 250 mm 的 #3 橫筋，完成鋼筋網。兩座試體之間改變的，就是牆筋的錨定方式。'},
+   draw(p,c){hBars.forEach((o,i)=>growY(o,stag(sub(p,0,.7),i,hBars.length,.3)));lab('h3',sub(p,.5,.65),c);}}
+]},
+{ title:{zh:'封模灌漿',en:'Formwork & casting'}, steps:[
+  {dur:6,cam:[0.75,1.2,8600,0,1250,0],
+   say:{en:'Stage 4: formwork is set on both faces of the wall. The old frame is shown as solid again.',
+        zh:'第四階段：在牆的兩面組立模板。舊構架恢復為不透明顯示。'},
+   draw(p,c){frameAlpha=0.28+0.72*ease(sub(p,0,.4));forms.forEach((f,i)=>show(f,sub(p,.3+i*.15,.6+i*.15)));lab('form',sub(p,.6,.75),c);}},
+  {dur:7,
+   say:{en:'Concrete is cast between the columns and beams, forming a wall 150 mm deep.',zh:'在柱與梁之間灌注混凝土，形成深 150 mm 的牆。'},
+   draw(p,c){growY(wall,sub(p,0,.9));lab('conc',sub(p,.8,.95),c);}},
+  {dur:6,cam:OVER,
+   say:{en:'After curing, the formwork is removed. The specimen is ready for surface preparation.',zh:'養護完成後拆模，試體即可進行表面處理。'},
+   draw(p,c){forms.forEach(f=>{if(f.visible)setOp(f,1-ease(sub(p,0,.5)));if(p>=.5)f.visible=false;});}}
+]},
+{ title:{zh:'方案 A：DIC 散斑',en:'Option A: DIC speckle'}, branch:'A', steps:[
+  {dur:8,cam:[0.12,1.5,6400,0,1300,0],
+   say:{en:'Option A: a random black-and-white speckle pattern, as commonly used in digital image correlation, is painted over the whole front face of the wall and of the two columns.',
+        zh:'方案 A：在牆與兩柱的整個正面，塗佈 DIC 常用的黑白隨機散斑。'},
+   draw(p,c){revealSeq(skA.face,sub(p,.1,.9));lab('spW',sub(p,.85,.95),c);}},
+  {dur:8,cam:[0.8,1.4,3200,-1350,1250,150],
+   say:{en:'Each column also has a speckled strip on the side face that meets the wall, from the wall face to the column front face, about 100 mm wide. It is used to measure relative slip between the wall and the column.',
+        zh:'兩柱與牆接合的側面，在鄰接牆的地方也塗上散斑，從牆面到柱正面，寬約 100 mm，用來量測牆與柱之間的相對錯動。'},
+   draw(p,c){revealSeq(skA.side,sub(p,.1,.8));lab('spS',sub(p,.6,.75),c);}},
+  {dur:7,cam:[0.35,1.05,5600,0,700,0],
+   say:{en:'The speckle continues onto the upward face of the foundation, right next to the wall and the columns, about 0.1 m wide.',
+        zh:'散斑延伸到基礎梁朝上的頂面，與牆、柱的塗佈緊鄰，寬約 0.1 公尺。'},
+   draw(p,c){revealSeq(skA.bot,sub(p,.1,.8));lab('spB',sub(p,.75,.9),c);}},
+  {dur:9,cam:[0.35,2.0,5600,0,1900,0],
+   say:{en:'The soffit of the top beam is narrow. So above the wall, the speckle covers the soffit and the bottom of the beam front face. Above the columns, it covers the beam front face. The total speckle area is about 6.19 square metres.',
+        zh:'上梁朝下的底面很窄。因此在牆的部分，散斑塗在梁底面與梁正面下緣；在柱的部分，塗在梁的正面。這裡以仰角從下往上看。散斑塗佈總面積約 6.19 平方公尺。'},
+   draw(p,c){revealSeq(skA.top,sub(p,.1,.8));lab('spT',sub(p,.6,.75),c);lab('spTc',sub(p,.75,.9),c);lab('spArea',sub(p,.85,.95),c);}},
+  {dur:10,cam:[1.15,1.25,13000,0,1200,0],
+   say:{en:'Five cameras are used. Two main cameras face the painted surface, and each has a spare camera about 150 mm outside it, in case a camera fails or gives poor images. The fifth camera is centred on the other side of the wall.',
+        zh:'共使用五台相機：兩台主相機正對塗佈面，各自外側約 150 mm 處再放一台備用相機，以防相機故障或影像品質不佳；第五台放在牆的另一面，置中。'},
+   draw(p,c){rig.forEach(o=>show(o,sub(p,0,.3)));lab('cams',sub(p,.25,.4),c);lab('camsS',sub(p,.4,.55),c);lab('camR',sub(p,.6,.75),c);}},
+  {dur:10,cam:[0.3,1.35,10500,700,1300,0],
+   say:{en:'The top beam is then pushed and pulled horizontally in cycles of increasing drift. The deformation shown here is exaggerated.',
+        zh:'接著在上梁施加水平反覆側推，側位移逐漸加大。畫面中的變形已放大顯示。'},
+   draw(p,c){loadingDraw(p,c);}}
+]},
+{ title:{zh:'方案 B：AprilTag',en:'Option B: AprilTags'}, branch:'B', steps:[
+  {dur:9,cam:[0.12,1.5,6400,0,1300,0],
+   say:{en:'Option B: AprilTag markers instead of speckle. The front face has 32 rows by 60 columns: 6 columns on the left column, 48 on the wall, and 6 on the right column. That is 1920 tags.',
+        zh:'方案 B：改用 AprilTag 標記。正面佈設 32 列 × 60 行：左柱 6 行、牆 48 行、右柱 6 行，共 1920 個。'},
+   draw(p,c){revealSeq(skB.face,sub(p,.1,.75));lab('tgCL',sub(p,.75,.85),c);lab('tgWW',sub(p,.75,.85),c);lab('tgCR',sub(p,.75,.85),c);lab('tgW',sub(p,.85,.95),c);}},
+  {dur:8,cam:[0.8,1.4,3200,-1350,1250,150],
+   say:{en:'On each column, the side face that meets the wall also gets one vertical column of 32 tags, right next to the wall. It is used to measure relative slip between the wall and the column.',
+        zh:'兩柱與牆接合的側面，在鄰接牆的地方各加一縱排、32 個標記，用來量測牆與柱之間的相對錯動。'},
+   draw(p,c){revealSeq(skB.side,sub(p,.1,.8));lab('tgS',sub(p,.6,.75),c);}},
+  {dur:7,cam:[0.35,1.05,5600,0,700,0],
+   say:{en:'Two rows of 60 tags go on the upward face of the foundation, right next to the wall and column tags.',
+        zh:'基礎梁朝上的頂面佈 2 排、每排 60 個標記，與牆、柱的標記緊鄰。'},
+   draw(p,c){revealSeq(skB.bot,sub(p,.1,.8));lab('tgB',sub(p,.75,.9),c);}},
+  {dur:10,cam:[0.35,2.0,5600,0,1900,0],
+   say:{en:'On the top beam, above the columns there are two rows on the front face. Above the wall, one row is on the narrow soffit and one row on the front face. In total there are 2224 tags, within the 2320 available IDs.',
+        zh:'上梁在柱的部分，於梁正面佈 2 排；在牆的部分，梁底面 1 排、梁正面 1 排。總計 2224 個標記，在 2320 個可用編號之內。'},
+   draw(p,c){revealSeq(skB.top,sub(p,.1,.7));lab('tgT',sub(p,.55,.7),c);lab('tgTc',sub(p,.7,.8),c);lab('tgTot',sub(p,.85,.95),c);}},
+  {dur:8,cam:[0.25,1.85,2400,-1300,1850,100],
+   say:{en:'Every tag has a unique ID, so each marker is identified automatically, and its corners are tracked as measurement points.',
+        zh:'每個標記都有唯一編號，可自動辨識，並以標記角點作為量測點進行追蹤。'},
+   draw(p,c){lab('tgZoom',sub(p,.25,.4),c);}},
+  {dur:10,cam:[1.15,1.25,13000,0,1200,0],
+   say:{en:'The same five cameras are used: two main cameras and two spares in front, and one rear camera centred behind the wall.',
+        zh:'同樣使用五台相機：正面兩台主相機與兩台備用相機，牆的另一面置中一台。'},
+   draw(p,c){rig.forEach(o=>show(o,sub(p,0,.3)));lab('cams',sub(p,.25,.4),c);lab('camsS',sub(p,.4,.55),c);lab('camR',sub(p,.6,.75),c);}},
+  {dur:10,cam:[0.3,1.35,10500,700,1300,0],
+   say:{en:'The top beam is then pushed and pulled horizontally in cycles of increasing drift. The deformation shown here is exaggerated.',
+        zh:'接著在上梁施加水平反覆側推，側位移逐漸加大。畫面中的變形已放大顯示。'},
+   draw(p,c){loadingDraw(p,c);}}
+]},
+{ title:{zh:'方案 C：規則網格',en:'Option C: Regular Grid Pattern'}, branch:'C', steps:[
+ {dur:8,cam:[0.12,1.5,6400,0,1300,0],say:{zh:'方案 C：牆及兩柱正面採白底黑色規則網格，間距可由25至50毫米，每5毫米調整。',en:'Option C uses a regular black grid on a white background on the wall and both columns. Choose 25 to 50 mm in 5 mm increments.'},draw(p,c){revealSeq(skC.face,sub(p,.1,.9));}},
+ {dur:8,cam:[0.8,1.4,3200,-1350,1250,150],say:{zh:'兩柱接合側面亦塗佈網格，範圍與方案 A 相同。',en:'The adjoining column sides use the same coating footprint as option A.'},draw(p,c){revealSeq(skC.side,sub(p,.1,.8));}},
+ {dur:7,cam:[0.35,1.05,5600,0,700,0],say:{zh:'網格延伸至基礎頂面。',en:'The grid extends onto the foundation top.'},draw(p,c){revealSeq(skC.bot,sub(p,.1,.8));}},
+ {dur:9,cam:[0.35,2.0,5600,0,1900,0],say:{zh:'上梁底面及正面下緣同樣塗佈網格。較小間距可提供較密集量測點，但需足夠影像解析度及較小的影像間位移。',en:'The beam soffit and lower front face are coated too. Smaller pitch provides denser sampling but requires sufficient image resolution and smaller inter-frame movement.'},draw(p,c){revealSeq(skC.top,sub(p,.1,.8));}},
+ {dur:10,cam:[1.15,1.25,13000,0,1200,0],say:{zh:'沿用五台相機配置。',en:'The same five-camera layout is used.'},draw(p,c){rig.forEach(o=>show(o,sub(p,0,.3)));lab('cams',sub(p,.25,.4),c);lab('camsS',sub(p,.4,.55),c);lab('camR',sub(p,.6,.75),c);}},
+ {dur:10,cam:[0.3,1.35,10500,700,1300,0],say:{zh:'進行水平反覆側推，變形為放大示意。',en:'Cyclic lateral loading follows; deformation is exaggerated.'},draw(p,c){loadingDraw(p,c);}}
+]},
+{ title:{zh:'方案 D：規則網格＋AprilTag',en:'Option D: Grid + AprilTag'}, branch:'D', steps:[
+ {dur:8,cam:[0.12,1.5,6400,0,1300,0],say:{zh:'方案 D：牆及兩柱正面採白底黑色規則網格，間距可由25至50毫米，每5毫米調整。',en:'Option D uses a regular black grid on a white background on the wall and both columns. Choose 25 to 50 mm in 5 mm increments.'},draw(p,c){revealSeq(skC.face,sub(p,.1,.9));}},
+ {dur:8,cam:[0.8,1.4,3200,-1350,1250,150],say:{zh:'兩柱接合側面亦塗佈網格，範圍與方案 A 相同。',en:'The adjoining column sides use the same coating footprint as option A.'},draw(p,c){revealSeq(skC.side,sub(p,.1,.8));}},
+ {dur:7,cam:[0.35,1.05,5600,0,700,0],say:{zh:'網格延伸至基礎頂面。',en:'The grid extends onto the foundation top.'},draw(p,c){revealSeq(skC.bot,sub(p,.1,.8));}},
+ {dur:9,cam:[0.35,2.0,5600,0,1900,0],say:{zh:'上梁底面及正面下緣同樣塗佈網格。較小間距可提供較密集量測點，但需足夠影像解析度及較小的影像間位移。',en:'The beam soffit and lower front face are coated too. Smaller pitch provides denser sampling but requires sufficient image resolution and smaller inter-frame movement.'},draw(p,c){revealSeq(skC.top,sub(p,.1,.8));}},
+ {dur:8,cam:[0,1.5,6400,0,1250,0],say:{zh:'上下兩排配置80毫米 AprilTag，數量同步調整，每排3至8個，四個角落各三個面另配置一個標記，共十二個。梁底與基礎頂面另配置對應中間標記，數量同步調整。',en:'Two aligned rows of 80 mm AprilTags, 3 to 8 per row, plus twelve tags across the four trihedral junctions, plus matching interior tags on the beam soffit and foundation top.'},draw(p,c){showDTags(sub(p,0,.8));}},
+ {dur:10,cam:[1.15,1.25,13000,0,1200,0],say:{zh:'沿用五台相機配置。',en:'The same five-camera layout is used.'},draw(p,c){rig.forEach(o=>show(o,sub(p,0,.3)));lab('cams',sub(p,.25,.4),c);lab('camsS',sub(p,.4,.55),c);lab('camR',sub(p,.6,.75),c);}},
+ {dur:10,cam:[0.3,1.35,10500,700,1300,0],say:{zh:'進行水平反覆側推，變形為放大示意。',en:'Cyclic lateral loading follows; deformation is exaggerated.'},draw(p,c){loadingDraw(p,c);}}
+]},
+{ title:{zh:'四方案比較',en:'Comparison'}, steps:[
+  {dur:6,cam:[0.55,1.25,9800,0,1150,0],
+   say:{en:'This stage compares DIC speckle, AprilTags, regular grids and their hybrid layout.',
+        zh:'比較四種表面佈設方案：DIC 散斑、AprilTag、規則網格及兩者並用。'},
+   draw(p,c){}},
+  {dur:10,say:CMP[0].say,draw(p,c){cmpShow=Math.max(cmpShow,1);if(c.cur)cmpCur=0;}},
+  {dur:10,say:CMP[1].say,draw(p,c){cmpShow=Math.max(cmpShow,2);if(c.cur)cmpCur=1;}},
+  {dur:10,say:CMP[2].say,draw(p,c){cmpShow=Math.max(cmpShow,3);if(c.cur)cmpCur=2;}},
+  {dur:10,say:CMP[3].say,draw(p,c){cmpShow=Math.max(cmpShow,4);if(c.cur)cmpCur=3;}},
+  {dur:10,say:CMP[4].say,draw(p,c){cmpShow=Math.max(cmpShow,5);if(c.cur)cmpCur=4;}},
+  {dur:10,say:CMP[5].say,draw(p,c){cmpShow=Math.max(cmpShow,6);if(c.cur)cmpCur=5;}},
+  {dur:10,say:CMP[6].say,draw(p,c){cmpShow=Math.max(cmpShow,7);if(c.cur)cmpCur=6;}}
+]},
+{ title:{zh:'相機影像模擬',en:'Camera simulator'}, get branch(){return SIM.coat;}, steps:[
+  {dur:14,
+   say:{en:'This stage is a camera image simulator. Choose the camera, the lens model, the coating option, the noise level and the defocus. Drag on the image to aim the camera, use the mouse wheel to move it closer or farther, and use the arrow keys to move it left, right, up or down. The preview updates at once. The button makes a full-resolution JPG with the estimated intrinsic parameters.',
+        zh:'本階段是相機影像模擬。可選擇相機、鏡頭模型、塗佈方案、雜訊程度與對焦失準程度。在影像上拖曳可轉動相機視角，滾輪可讓相機前進或後退，方向鍵可左右、上下移動相機。預覽會即時更新；按鈕可依估計的內部參數產生全解析度的 JPG 影像。'},
+   draw(p,c){const sk=coatingSets[SIM.coat];[...sk.face,...sk.side,...sk.bot,...sk.top].forEach(o=>reveal(o,1));
+     if(SIM.coat==='D')showDTags();rig.forEach(o=>o.visible=false);load.forEach(o=>show(o));}}
+]}
+];
+const CMP_IDX=STAGES.findIndex(S=>S.title.en==='Comparison'), SIM_IDX=STAGES.length-1;
+
+/* ================= state application ================= */
+const T={full:false,si:3,ki:2,t:99,playing:false,hold:false,ended:false,speed:1,narr:'off',ccEn:true,ccZh:true,speechDone:true,needSpeak:false,onCover:true};
+const curStep=()=>STAGES[T.si].steps[T.ki];
+const shear=new THREE.Matrix4();
+function applyState(){
+  for(const o of REG){o.visible=false;o.scale.set(1,1,1);o.position.copy(o.userData.home);setOp(o,1);if(o.material&&o.material.map)o.material.map.repeat.x=1;}
+  for(const k in LABELS)LABELS[k].a=0;
+  frameAlpha=1;drift=0;cmpShow=0;cmpCur=-1;
+  const br=STAGES[T.si].branch;
+  STAGES.forEach((S,si)=>{
+    if(S.branch&&S.branch!==br)return;
+    S.steps.forEach((st,ki)=>{
+      let p;
+      if(si<T.si)p=1;else if(si>T.si)p=0;else if(ki<T.ki)p=1;else if(ki>T.ki)p=0;else p=clamp01(T.t/st.dur);
+      if(p>0)st.draw(p,{cur:si===T.si&&ki===T.ki});
+    });
+  });
+  if(rebarOverride && beam.visible && found.visible && cols.every(o=>o.visible))frameAlpha=0.18;
+  // post: see-through old frame, existing bars, loading deformation
+  frameMeshes.concat(fHoles,bHoles).forEach(o=>{if(o.visible)setOp(o,o.userData.a*frameAlpha);});
+  const see=frameAlpha<0.97;
+  oldBars.forEach(o=>{o.visible=see;if(see)setOp(o,clamp01((1-frameAlpha)/0.5));});
+  if(!T.onCover&&T.si===SIM_IDX)drift=SIM.delta||0;
+  const k=drift/1500;
+  shear.set(1,k,0,-k*500, 0,1,0,0, 0,0,1,0, 0,0,0,1);
+  gMid.matrix.copy(shear);gMid.matrixWorldNeedsUpdate=true;
+  gTop.position.x=drift;
+  const onCmp=!T.onCover&&T.si===CMP_IDX;const key=onCmp+'|'+cmpShow+'|'+cmpCur;
+  if(key!==cmpKey){cmpKey=key;cmpEl.style.display=onCmp?'block':'none';
+    cmpRows.forEach((r,i)=>{r.style.opacity=i<cmpShow?1:0.12;r.classList.toggle('cur',i===cmpCur);});
+    if(onCmp&&cmpCur>=0){const r=cmpRows[cmpCur];const top=r.offsetTop-30,bot=r.offsetTop+r.offsetHeight;if(top<cmpEl.scrollTop)cmpEl.scrollTop=top;else if(bot>cmpEl.scrollTop+cmpEl.clientHeight)cmpEl.scrollTop=bot-cmpEl.clientHeight;}}
+  if(rod.visible){const L=Math.max(10,2800-(2166+drift));rod.scale.y=L;}
+}
+
+/* ================= narration ================= */
+const hasTTS='speechSynthesis' in window;
+let voices=[],speechId=0,utter=null;
+function loadVoices(){if(hasTTS)voices=speechSynthesis.getVoices()||[];}
+if(hasTTS){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;}
+function pickVoice(l){const norm=v=>(v.lang||'').replace('_','-').toLowerCase();
+  if(l==='zh')return voices.find(v=>norm(v)==='zh-tw')||voices.find(v=>norm(v).startsWith('zh'))||null;
+  return voices.find(v=>norm(v)==='en-us')||voices.find(v=>norm(v).startsWith('en'))||null;}
+const RATE={1:1,2:1.3,4:1.6};
+function speak(){
+  T.needSpeak=false;
+  if(T.narr==='off'||!hasTTS){T.speechDone=true;return;}
+  let txt=curStep().say[T.narr];if(T.narr==='zh')txt=txt.replace(/#(\d+)/g,'$1 號');txt=txt.replace(/DIC/g,T.narr==='zh'?' D I C ':'D. I. C.');const id=++speechId;
+  try{speechSynthesis.cancel();}catch(e){}
+  const u=new SpeechSynthesisUtterance(txt);u.lang=T.narr==='zh'?'zh-TW':'en-US';const v=pickVoice(T.narr);if(v){u.voice=v;u.lang=v.lang;}
+  u.rate=RATE[T.speed];T.speechDone=false;
+  u.onend=u.onerror=()=>{if(id===speechId)T.speechDone=true;};
+  utter=u;speechSynthesis.speak(u);
+  setTimeout(()=>{if(id===speechId&&!speechSynthesis.speaking&&!speechSynthesis.pending)T.speechDone=true;},2500);
+}
+function stopSpeech(){speechId++;if(hasTTS){try{speechSynthesis.cancel();}catch(e){}}T.speechDone=true;}
+
+/* ================= UI ================= */
+const $=id=>document.getElementById(id);
+const stagebar=$('stagebar'),bPlay=$('bPlay'),ccEl=$('cc'),stTitle=$('stageTitle'),progBar=$('prog').firstElementChild;
+const sbtns=STAGES.map((S,i)=>{const b=document.createElement('button');b.className='sbtn';b.innerHTML=(i+1)+' '+S.title.zh+' <small style="opacity:.75">'+S.title.en+'</small>';b.title=S.title.en;
+  b.onclick=()=>jump(i);stagebar.appendChild(b);return b;});
+STAGES.forEach((S,i)=>{const li=document.createElement('li');li.innerHTML=S.title.zh+' <small>'+S.title.en+'</small>';li.onclick=()=>jump(i,true);$('coverList').appendChild(li);});
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function updateUI(){
+  sbtns.forEach((b,i)=>{b.classList.toggle('on',i===T.si&&!T.onCover);b.classList.toggle('done',i<T.si);});
+  const S=STAGES[T.si];
+  $('gridCtrl').style.display=!T.onCover&&(['C','D'].includes(S.branch))?'block':'none';
+  $('tagCtrl').style.display=!T.onCover&&S.branch==='D'?'inline':'none';
+  stTitle.innerHTML=T.onCover?'':('階段 Stage '+(T.si+1)+'/'+STAGES.length+'　'+S.title.zh+'　<small>'+S.title.en+'</small>');
+  bPlay.textContent=T.ended?'↻ 重播 Replay':(T.playing?'❚❚ Pause':'▶ Play');
+  let h='';
+  if(!T.onCover){const list=T.full?STAGES[T.si].steps:[curStep()];
+    if(T.ccZh)h+='<div class="zh">'+esc(list.map(x=>x.say.zh).join(''))+'</div>';
+    if(T.ccEn)h+='<div class="en">'+esc(list.map(x=>x.say.en).join(' '))+'</div>';}
+  ccEl.innerHTML=h;ccEl.classList.toggle('empty',!h);
+  resize();
+}
+function startStep(){T.full=false;T.t=0;T.needSpeak=true;camTo(curStep().cam);if(T.playing)speak();else stopSpeech();updateUI();}
+function lastCam(si,upto){const st=STAGES[si].steps;for(let k=(upto===undefined?st.length-1:upto);k>=0;k--)if(st[k].cam)return st[k].cam;return si>0?lastCam(si-1):OVER;}
+function jump(i,play){
+  T.onCover=false;$('cover').style.display='none';
+  T.si=i;T.ki=0;T.hold=false;T.ended=false;if(play)T.playing=true;
+  stopSpeech();
+  if(!curStep().cam)camTo(lastCam(i));
+  startStep();
+}
+function advance(){
+  T.ki++;
+  if(T.ki>=STAGES[T.si].steps.length){
+    if(T.si>=STAGES.length-1){T.ki--;T.t=curStep().dur;T.playing=false;T.ended=true;stopSpeech();updateUI();return;}
+    T.si++;T.ki=0;
+  }
+  startStep();
+}
+function completeStage(){
+  if(T.onCover)return;
+  stopSpeech();
+  T.ki=STAGES[T.si].steps.length-1;T.t=curStep().dur;T.playing=false;
+  if(T.si>=STAGES.length-1)T.ended=true;else T.hold=true;
+  T.full=true;camTo(lastCam(T.si),true);updateUI();
+}
+function play(){
+  if(T.onCover){jump(0,true);return;}
+  if(T.ended){jump(0,true);return;}
+  if(T.playing){T.playing=false;if(!T.speechDone){T.needSpeak=true;}stopSpeech();updateUI();return;}
+  T.playing=true;
+  if(T.hold){T.hold=false;T.si++;T.ki=0;startStep();return;}
+  if(T.needSpeak||(T.narr!=='off'&&!T.speechDone))speak();
+  updateUI();
+}
+bPlay.onclick=play;$('playBig').onclick=()=>jump(0,true);
+$('bDone').onclick=completeStage;
+$('bRebar').onclick=()=>{rebarOverride=!rebarOverride;$('bRebar').classList.toggle('on',rebarOverride);};
+$('bView').onclick=()=>camTo(lastCam(T.si,T.ki));
+document.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{T.speed=+b.dataset.sp;document.querySelectorAll('[data-sp]').forEach(x=>x.classList.toggle('on',x===b));});
+document.querySelectorAll('[data-nr]').forEach(b=>b.onclick=()=>{T.narr=b.dataset.nr;document.querySelectorAll('[data-nr]').forEach(x=>x.classList.toggle('on',x===b));
+  stopSpeech();if(T.narr!=='off'&&T.playing&&!T.onCover)speak();});
+$('ccEn').onclick=function(){T.ccEn=!T.ccEn;this.classList.toggle('on',T.ccEn);updateUI();};
+$('ccZh').onclick=function(){T.ccZh=!T.ccZh;this.classList.toggle('on',T.ccZh);updateUI();};
+document.addEventListener('keydown',e=>{if(!SIM.busy&&e.code==='Space'&&!['BUTTON','INPUT','SELECT'].includes(e.target.tagName)){e.preventDefault();play();}});
+
+/* ================= resize / render loop ================= */
+let lastW=0,lastH=0;
+function resize(){const w=view.clientWidth,h=view.clientHeight;if(w===lastW&&h===lastH)return;lastW=w;lastH=h;R.setSize(w,h,false);cam.aspect=w/Math.max(1,h);cam.updateProjectionMatrix();}
+new ResizeObserver(resize).observe(view);
+const tmp=new THREE.Vector3();
+function placeLabels(){
+  const w=lastW,h=lastH;
+  for(const k in LABELS){const L=LABELS[k];if(L.a<=0.01){L.el.style.display='none';continue;}
+    tmp.copy(L.pos).applyMatrix4(L.parent.matrixWorld).project(cam);
+    if(tmp.z>1){L.el.style.display='none';continue;}
+    const x=(tmp.x*.5+.5)*w,y=(-tmp.y*.5+.5)*h;
+    L.el.style.display='block';L.el.style.opacity=L.a;
+    L.el.style.left=Math.max(60,Math.min(w-60,x))+'px';L.el.style.top=Math.max(34,Math.min(h-4,y))+'px';}
+}
+/* ================= Stage 8 simulator engine =================
+   Pipeline per output tile: render the scene with an off-axis pinhole frustum that just covers
+   the tile's rays -> resample through the lens model (equidistant fisheye or pinhole),
+   with disk blur (defocus) and Gaussian noise, in one shader pass.                          */
+const simEl=document.getElementById('sim'),smCv=document.getElementById('smCv'),smCtx=smCv.getContext('2d');
+const simCam=new THREE.PerspectiveCamera(60,1,30,80000);
+const simRT=new THREE.WebGLRenderTarget(16,16,{minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter});
+simRT.texture.encoding=THREE.sRGBEncoding;
+const outRT=new THREE.WebGLRenderTarget(16,16,{minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter});
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(40000,40000),new THREE.MeshStandardMaterial({color:0x5f656c,roughness:.95}));
+floor.rotation.x=-Math.PI/2;floor.position.y=-3;floor.visible=false;scene.add(floor);
+const simMat=new THREE.ShaderMaterial({depthTest:false,depthWrite:false,
+  uniforms:{tex:{value:simRT.texture},uTile:{value:new THREE.Vector4()},invS:{value:1},uK:{value:new THREE.Vector4()},
+    uBox:{value:new THREE.Vector4()},uBlur:{value:0},uNoise:{value:0},uSeed:{value:0}},
+  vertexShader:'void main(){gl_Position=vec4(position.xy,0.0,1.0);}',
+  fragmentShader:`uniform sampler2D tex;uniform vec4 uTile;uniform float invS;uniform vec4 uK;uniform vec4 uBox;uniform float uBlur;uniform float uNoise;uniform float uSeed;
+  vec2 toPlane(vec2 o){vec2 F=o*invS;vec2 d=(F-uK.yz)/uK.x;float rd=length(d);float k=1.0;
+    if(uK.w<0.5&&rd>1e-6){k=tan(min(rd,1.55))/rd;}return vec2(d.x*k,-d.y*k);}
+  vec3 samp(vec2 o){vec2 p=toPlane(o);vec2 uv=(p-uBox.xz)/(uBox.yw-uBox.xz);return texture2D(tex,uv).rgb;}
+  float hash(vec2 p){return fract(sin(dot(mod(p,4096.0),vec2(12.9898,78.233))+uSeed)*43758.5453);}
+  void main(){vec2 o=vec2(uTile.x+gl_FragCoord.x,uTile.y+uTile.w-gl_FragCoord.y);vec3 c=vec3(0.0);
+    if(uBlur<0.6){c=(samp(o+vec2(-.25,-.25))+samp(o+vec2(.25,-.25))+samp(o+vec2(-.25,.25))+samp(o+vec2(.25,.25)))*0.25;}
+    else{for(int i=0;i<40;i++){float fi=float(i);float r=uBlur*sqrt((fi+0.5)/40.0);float a=fi*2.39996;c+=samp(o+r*vec2(cos(a),sin(a)));}c/=40.0;}
+    if(uNoise>0.0){vec3 n;for(int k=0;k<3;k++){float u1=max(hash(o+float(k)*17.31),1e-6);float u2=hash(o*1.37+float(k)*31.7);n[k]=sqrt(-2.0*log(u1))*cos(6.2831853*u2);}c+=n*uNoise;}
+    gl_FragColor=vec4(clamp(c,0.0,1.0),1.0);}`});
+const quadScene=new THREE.Scene(),quadCam=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
+const quad=new THREE.Mesh(new THREE.PlaneGeometry(2,2),simMat);quad.frustumCulled=false;quadScene.add(quad);
+
+function simK(){const C=CAMS[SIM.model];let W=C.W,H=C.H;if(SIM.ori==='P'){const t=W;W=H;H=t;}
+  return {W,H,f:SIM.f,cx:W/2,cy:H/2,fish:SIM.lens==='fish'};}
+function simDir(){return new THREE.Vector3(Math.sin(SIM.yaw)*Math.cos(SIM.pitch),Math.sin(SIM.pitch),-Math.cos(SIM.yaw)*Math.cos(SIM.pitch));}
+function simPose(){simCam.position.copy(SIM.pos);simCam.up.set(0,1,0);simCam.lookAt(SIM.pos.clone().add(simDir()));
+  if(SIM.ori==='P')simCam.rotateZ(Math.PI/2);simCam.updateMatrixWorld(true);simCam.matrixWorldInverse.copy(simCam.matrixWorld).invert();}
+function planeOf(u,v,K,invS){const dx=(u*invS-K.cx)/K.f,dy=(v*invS-K.cy)/K.f;const rd=Math.hypot(dx,dy);let k=1;
+  if(K.fish&&rd>1e-6)k=Math.tan(Math.min(rd,1.55))/rd;return [dx*k,-dy*k];}
+function project(P,K){const v=P.clone().applyMatrix4(simCam.matrixWorldInverse);if(v.z>=-1)return null;
+  const px=v.x/-v.z,py=v.y/-v.z,r=Math.hypot(px,py);const sc=(K.fish&&r>1e-9)?Math.atan(r)/r:1;
+  return [K.cx+K.f*px*sc,K.cy-K.f*py*sc];}
+// render one output tile [x0,y0,w,h] (output px, top-left origin); s = output/full scale
+const tileBuf={};
+function renderTile(K,s,x0,y0,w,h,rtSize,seedV){
+  const invS=1/s,M=SIM.blur*s+2;let mnX=1e9,mxX=-1e9,mnY=1e9,mxY=-1e9;const N=12;
+  for(let i=0;i<=N;i++){const a=i/N;for(const [u,v] of [[x0-M+a*(w+2*M),y0-M],[x0-M+a*(w+2*M),y0+h+M],[x0-M,y0-M+a*(h+2*M)],[x0+w+M,y0-M+a*(h+2*M)]]){
+    const q=planeOf(u,v,K,invS);mnX=Math.min(mnX,q[0]);mxX=Math.max(mxX,q[0]);mnY=Math.min(mnY,q[1]);mxY=Math.max(mxY,q[1]);}}
+  const n=simCam.near;simCam.projectionMatrix.makePerspective(mnX*n,mxX*n,mxY*n,mnY*n,n,simCam.far);
+  simCam.projectionMatrixInverse.copy(simCam.projectionMatrix).invert();
+  if(simRT.width!==rtSize)simRT.setSize(rtSize,rtSize);
+  R.setRenderTarget(simRT);R.clear();R.render(scene,simCam);
+  const U=simMat.uniforms;U.uTile.value.set(x0,y0,w,h);U.invS.value=invS;U.uK.value.set(K.f,K.cx,K.cy,K.fish?0:1);
+  U.uBox.value.set(mnX,mxX,mnY,mxY);U.uBlur.value=SIM.blur*s;U.uNoise.value=SIM.noise/255;U.uSeed.value=seedV;
+  outRT.setSize(w,h);R.setRenderTarget(outRT);R.render(quadScene,quadCam);
+  const key=w+'x'+h;const buf=tileBuf[key]||(tileBuf[key]=new Uint8Array(w*h*4));
+  R.readRenderTargetPixels(outRT,0,0,w,h,buf);
+  const img=new ImageData(w,h);for(let j=0;j<h;j++)img.data.set(buf.subarray((h-1-j)*w*4,(h-j)*w*4),j*w*4);
+  return img;}
+function simBegin(){const prevCC=R.getClearColor(new THREE.Color()),prevA=R.getClearAlpha();R.setClearColor(0xc5c9ce,1);
+  floor.visible=true;grid.visible=false;simPose();return ()=>{R.setRenderTarget(null);R.setClearColor(prevCC,prevA);floor.visible=false;grid.visible=true;};}
+function simPreview(){
+  const K=simK();const pv=smCv.parentElement;const aw=Math.max(200,pv.clientWidth-12),ah=Math.max(150,pv.clientHeight-12);
+  let ow=Math.min(aw,1100),oh=Math.round(ow*K.H/K.W);if(oh>ah){oh=ah;ow=Math.round(oh*K.W/K.H);}
+  if(smCv.width!==ow||smCv.height!==oh){smCv.width=ow;smCv.height=oh;}smCv.style.width=ow+'px';smCv.style.height=oh+'px';
+  const s=ow/K.W,end=simBegin();const nt=3,tw=Math.ceil(ow/nt),th=Math.ceil(oh/nt);
+  for(let ty=0;ty<nt;ty++)for(let tx=0;tx<nt;tx++){const x0=tx*tw,y0=ty*th,w=Math.min(tw,ow-x0),h=Math.min(th,oh-y0);if(w<1||h<1)continue;
+    smCtx.putImageData(renderTile(K,s,x0,y0,w,h,640,1.234),x0,y0);}
+  end();simInfo(K);}
+function simInfo(K){
+  const P0=new THREE.Vector3(0,1250,78),P1=new THREE.Vector3(100,1250,78);const a=project(P0,K),b=project(P1,K);
+  const d=SIM.pos.distanceTo(P0);let res='—',spk='—',tag='—',grid='—',inImg=false;
+  if(a&&b){const pxmm=Math.hypot(b[0]-a[0],b[1]-a[1])/100;inImg=a[0]>=0&&a[0]<K.W&&a[1]>=0&&a[1]<K.H;
+    res=(1/pxmm).toFixed(2);spk=(DOT_MM*pxmm).toFixed(1);tag=(47*pxmm).toFixed(0);grid=(GRID_MM*pxmm).toFixed(1);}
+  const hf=K.fish?(2*K.cx/K.f*180/Math.PI):(2*Math.atan(K.cx/K.f)*180/Math.PI);
+  document.getElementById('smInfo').innerHTML=
+   '<b>'+CAMS[SIM.model].name+'</b><br>影像 Image '+K.W+' × '+K.H+' px<br>fx = fy ≈ '+K.f+' px，cx = '+K.cx+'，cy = '+K.cy+
+   '<br>模型 Model：'+(K.fish?'等距魚眼 equidistant fisheye, r = f·θ':'針孔 pinhole, r = f·tanθ')+'<br>水平視角 Horizontal FOV ≈ '+hf.toFixed(0)+'°'+
+   '<br>位置 Position x '+SIM.pos.x.toFixed(0)+'，y '+SIM.pos.y.toFixed(0)+'，z '+SIM.pos.z.toFixed(0)+' mm'+
+   '<br>方位 Yaw '+(SIM.yaw*180/Math.PI).toFixed(1)+'°，俯仰 Pitch '+(SIM.pitch*180/Math.PI).toFixed(1)+'°'+
+   '<br>至牆中心 Distance to wall centre '+(d/1000).toFixed(2)+' m'+(inImg?'':'<br>（牆中心不在畫面內 wall centre not in image）')+
+   '<br>牆中心解析度 Resolution at wall centre ≈ <b>'+res+' mm/px</b>'+
+   (SIM.coat==='A'?'<br>斑點 Speckle '+DOT_MM+' mm ≈ <b>'+spk+' px</b>（建議 3–5 px recommended）':['C','D'].includes(SIM.coat)?'<br>網格間距 Grid pitch '+GRID_MM+' mm ≈ <b>'+grid+' px</b>'+(SIM.coat==='D'?'<br>AprilTag 80 mm；每排 '+TAG_COUNT+' 個，四角另 12 個，水平面新增 '+(2*(TAG_COUNT-2))+' 個，合計 '+(4*TAG_COUNT+8)+' 個':''):'<br>tag 列間距 Tag row pitch 47 mm ≈ <b>'+tag+' px</b>');}
+async function simJPG(){
+  if(SIM.busy)return;SIM.busy=true;const btn=document.getElementById('smJpg'),pg=document.getElementById('smProg');btn.disabled=true;const locked=[...document.querySelectorAll('button,input,select')].filter(e=>e!==btn);const prior=locked.map(e=>e.disabled);locked.forEach(e=>e.disabled=true);smCv.style.pointerEvents='none';
+  try{const K=simK();const cv=document.createElement('canvas');cv.width=K.W;cv.height=K.H;const cx=cv.getContext('2d');
+    const T0=512,nx=Math.ceil(K.W/T0),ny=Math.ceil(K.H/T0);let k=0;
+    for(let ty=0;ty<ny;ty++)for(let tx=0;tx<nx;tx++){const end=simBegin();
+      const x0=tx*T0,y0=ty*T0,w=Math.min(T0,K.W-x0),h=Math.min(T0,K.H-y0);
+      cx.putImageData(renderTile(K,1,x0,y0,w,h,1024,5.678),x0,y0);end();k++;
+      if(k%4===0){pg.textContent='產生中 Rendering… '+Math.round(100*k/(nx*ny))+'%';await new Promise(r=>setTimeout(r,0));}}
+    pg.textContent='壓縮 JPG 中 Encoding…';await new Promise(r=>setTimeout(r,0));
+    const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',0.92));
+    const name='sim_d'+(SIM.delta||0).toFixed(3)+'mm_'+SIM.model+'_'+SIM.lens+'_'+(SIM.coat==='A'?'speckle':SIM.coat==='C'?'grid_'+GRID_MM+'mm':SIM.coat==='D'?'grid_'+GRID_MM+'mm_tag36h11_'+TAG_COUNT+'perrow':'apriltag')+'_'+K.W+'x'+K.H+'.jpg';
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),10000);pg.textContent='完成 Done：'+name+'（'+(blob.size/1e6).toFixed(1)+' MB）';
+  }catch(e){pg.textContent='失敗 Failed: '+e.message;}
+  SIM.busy=false;btn.disabled=false;locked.forEach((e,i)=>e.disabled=prior[i]);smCv.style.pointerEvents='';SIM.dirty=true;}
+
+/* ---- simulator UI ---- */
+const $s=id=>document.getElementById(id);
+function setF(v){SIM.f=v;$s('smF').value=v;$s('smFv').textContent=v;}
+function simDefaults(){setF(CAMS[SIM.model][SIM.lens]);}
+simDefaults();
+function dirty(){SIM.dirty=true;}
+$s('smModel').onchange=e=>{SIM.model=e.target.value;simDefaults();dirty();};
+$s('smLens').onchange=e=>{SIM.lens=e.target.value;simDefaults();dirty();};
+$s('smOri').onchange=e=>{SIM.ori=e.target.value;dirty();};
+$s('smF').oninput=e=>{setF(+e.target.value);dirty();};
+document.querySelectorAll('#sim [data-coat]').forEach(b=>b.onclick=()=>{if(SIM.busy)return;SIM.coat=b.dataset.coat;
+  document.querySelectorAll('#sim [data-coat]').forEach(x=>x.classList.toggle('on',x===b));$s('smDl').style.display=SIM.coat==='A'?'block':'none';$s('gridCtrl').style.display=['C','D'].includes(SIM.coat)?'block':'none';$s('tagCtrl').style.display=SIM.coat==='D'?'inline':'none';dirty();});
+$s('gridPitch').oninput=e=>{if(SIM.busy){e.target.value=GRID_MM;return;}GRID_MM=+e.target.value;$s('gridVal').textContent=GRID_MM;rebuildGrid();dirty();};
+$s('tagCount').oninput=e=>{if(SIM.busy){e.target.value=TAG_COUNT;return;}TAG_COUNT=+e.target.value;$s('tagVal').textContent=TAG_COUNT;$s('tagTotal').textContent='共 '+(4*TAG_COUNT+8)+' 個（含四角 12 個、水平面新增 '+(2*(TAG_COUNT-2))+' 個）';layoutDTags();layoutHorizontalDTags();dirty();};
+let dotTimer=0;$s('smD').oninput=e=>{$s('smDv').textContent=e.target.value;clearTimeout(dotTimer);
+  dotTimer=setTimeout(()=>{DOT_MM=+e.target.value;rebuildSpeckle();dirty();},250);};
+$s('smN').oninput=e=>{SIM.noise=+e.target.value;$s('smNv').textContent=e.target.value;dirty();};
+$s('smB').oninput=e=>{SIM.blur=+e.target.value;$s('smBv').textContent=e.target.value;dirty();};
+document.querySelectorAll('#sim [data-pre]').forEach(b=>b.onclick=()=>{const x=+b.dataset.pre;SIM.pos.set(x,1250,4300);
+  SIM.yaw=Math.atan2(-x,4300);SIM.pitch=0;dirty();});
+$s('smJpg').onclick=simJPG;
+let sDrag=null;
+smCv.addEventListener('pointerdown',e=>{smCv.setPointerCapture(e.pointerId);sDrag={x:e.clientX,y:e.clientY};});
+smCv.addEventListener('pointermove',e=>{if(!sDrag)return;const dx=e.clientX-sDrag.x,dy=e.clientY-sDrag.y;sDrag={x:e.clientX,y:e.clientY};
+  const g=0.0025;if(SIM.ori==='P'){SIM.yaw+=dy*g;SIM.pitch=Math.max(-1.5,Math.min(1.5,SIM.pitch+dx*g));}else{SIM.yaw+=dx*g;SIM.pitch=Math.max(-1.5,Math.min(1.5,SIM.pitch-dy*g));}dirty();});
+smCv.addEventListener('pointerup',()=>sDrag=null);smCv.addEventListener('pointercancel',()=>sDrag=null);
+smCv.addEventListener('wheel',e=>{e.preventDefault();SIM.pos.addScaledVector(simDir(),-Math.sign(e.deltaY)*(e.shiftKey?20:150));dirty();},{passive:false});
+document.addEventListener('keydown',e=>{
+  if(SIM.busy||T.onCover||T.si!==SIM_IDX)return;const tg=e.target.tagName;if(tg==='INPUT'||tg==='SELECT')return;
+  const st=e.shiftKey?10:50;const right=new THREE.Vector3(Math.cos(SIM.yaw),0,Math.sin(SIM.yaw));
+  if(e.key==='ArrowLeft')SIM.pos.addScaledVector(right,-st);else if(e.key==='ArrowRight')SIM.pos.addScaledVector(right,st);
+  else if(e.key==='ArrowUp')SIM.pos.y+=st;else if(e.key==='ArrowDown')SIM.pos.y-=st;else return;
+  e.preventDefault();dirty();});
+new ResizeObserver(dirty).observe(simEl);
+
+
+let cyCancel=false;
+function cyPath(){
+ const p=+$s('cyPos').value,n=+$s('cyNeg').value,np=+$s('cyNP').value,nn=+$s('cyNN').value,c=+$s('cyCycles').value,m=$s('cyMode').value;
+ if(![p,n].every(x=>Number.isFinite(x)&&x>=0&&x<=1500)||![[np,200],[nn,200],[c,20]].every(([x,max])=>Number.isInteger(x)&&x>=1&&x<=max))throw Error('請檢查位移（0–1500 mm）、張數及循環次數');
+ const a=[{d:0,cycle:0,leg:'reference'}];
+ for(let j=1;j<= (m==='both'?c:1);j++){
+ const leg=(from,to,count,name)=>{for(let i=1;i<=count;i++)a.push({d:from+(to-from)*i/count,cycle:j,leg:name});};
+ if(m!=='neg')leg(0,p,np,'positive_loading');
+ if(m==='both')leg(p,0,np,'positive_unloading');
+ if(m!=='pos')leg(0,-n,nn,'negative_loading');
+ if(m==='both')leg(-n,0,nn,'negative_unloading');
+ }return a;
+}
+function cyUpdate(){if(SIM.busy)return;try{const n=cyPath().length;$s('cyCount').textContent='總照片數：'+n+' 張'+(n>201?'（超過每批 201 張上限）':'');$s('cyRunText').textContent='自動生成反覆載重照片（'+n+' 張）';$s('cyRun').disabled=n>201;$s('cyProgress').max=n;$s('cyProgress').value=0;$s('cyStatus').textContent='尚未開始 · 0 / '+n+' 張';$s('cyResText').textContent=$s('cyRes').selectedOptions[0].textContent+' · JPG + CSV + ZIP';}catch(e){$s('cyCount').textContent=e.message;$s('cyRun').disabled=true;$s('cyRunText').textContent='請檢查批次設定';}}
+for(const id of ['cyPos','cyNeg','cyNP','cyNN','cyCycles','cyMode','cyRes'])$s(id).oninput=cyUpdate;
+function cySet(d){SIM.delta=d;$s('singleDetail').textContent='目前位移 '+d.toFixed(2)+' mm · 1 張 JPG · 全解析度';$s('cyDelta').value=d;$s('cyDrift').textContent='Drift = '+(d/15).toFixed(3)+' %';dirty();}
+$s('cyDelta').oninput=e=>{const d=+e.target.value;if(Number.isFinite(d)&&Math.abs(d)<=1500){SIM.delta=d;$s('singleDetail').textContent='目前位移 '+d.toFixed(2)+' mm · 1 張 JPG · 全解析度';$s('cyDrift').textContent='Drift = '+(d/15).toFixed(3)+' %';dirty();}};
+cySet(0);cyUpdate();
+$s('cyStop').onclick=()=>{cyCancel=true;};
+$s('cyRun').onclick=async()=>{
+ if(SIM.busy)return;const pg=$s('smProg');let path;try{path=cyPath();if(!window.JSZip)throw Error('ZIP 元件未載入，請確認網路');if(path.length>201)throw Error('每批最多 201 張，請分批輸出');}catch(e){pg.textContent=e.message;return;}
+ $s('cyProgress').max=path.length;$s('cyProgress').value=0;$s('cyStatus').textContent='生成中 · 0 / '+path.length+' 張';SIM.busy=true;cyCancel=false;T.playing=false;stopSpeech();updateUI();const old=SIM.delta||0;
+ const controls=[...document.querySelectorAll('button,input,select')].filter(e=>e.id!=='cyStop');const disabled=controls.map(e=>e.disabled);controls.forEach(e=>e.disabled=true);$s('cyStop').disabled=false;smCv.style.pointerEvents='none';
+ try{
+ const K=simK(),mode=$s('cyRes').value,s=mode==='full'?1:Math.min(1,(mode==='4k'?3840:1920)/Math.max(K.W,K.H));
+ const cv=document.createElement('canvas');cv.width=Math.round(K.W*s);cv.height=Math.round(K.H*s);const cx=cv.getContext('2d');const zip=new JSZip();
+ const rows=['frame,cycle,leg,displacement_mm,drift_percent,width_px,height_px'];
+ zip.file('settings.json',JSON.stringify({camera:SIM.model,lens:SIM.lens,orientation:SIM.ori,coating:SIM.coat,grid_mm:GRID_MM,apriltag_per_row:SIM.coat==='D'?TAG_COUNT:null,apriltag_family:SIM.coat==='D'?'tag36h11':null,apriltag_positions_mm:SIM.coat==='D'?Array.from({length:2},(_,row)=>Array.from({length:TAG_COUNT},(_,i)=>({id:row*8+i,origin:dTagPosition(row,i),center_x:dTagPosition(row,i)[0]+50}))):null,apriltag_extra_positions_mm:SIM.coat==='D'?extraDTagSpecs.map(({id,surface,origin,face})=>({id,surface,origin,face})):null,apriltag_horizontal_positions_mm:SIM.coat==='D'?horizontalDTagSpecs():null,apriltag_total:SIM.coat==='D'?4*TAG_COUNT+8:null,apriltag_size_mm:SIM.coat==='D'?80:null,speckle_mm:DOT_MM,noise:SIM.noise,blur:SIM.blur,position:SIM.pos.toArray(),yaw:SIM.yaw,pitch:SIM.pitch,intrinsics:K,scale:s,wall_height_mm:1500,model:'uniform shear; no slip or cracking'},null,2));
+ for(let i=0;i<path.length&&!cyCancel;i++){
+ const q=path[i];cySet(q.d);applyState();const tile=512;
+ for(let y=0;y<cv.height&&!cyCancel;y+=tile)for(let x=0;x<cv.width&&!cyCancel;x+=tile){const end=simBegin();try{cx.putImageData(renderTile(K,s,x,y,Math.min(tile,cv.width-x),Math.min(tile,cv.height-y),1024,5.678+i*.137),x,y);}finally{end();}pg.textContent=`生成 ${i+1}/${path.length}：Δ=${q.d.toFixed(3)} mm`;await new Promise(r=>setTimeout(r,0));}
+ if(cyCancel)break;
+ const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92));if(!blob)throw Error('JPG 編碼失敗');
+ const name=String(i).padStart(4,'0')+'_'+q.leg+'_'+(q.d<0?'m':'p')+Math.abs(q.d).toFixed(3)+'mm.jpg';zip.file(name,await blob.arrayBuffer());rows.push([name,q.cycle,q.leg,q.d.toFixed(6),(q.d/15).toFixed(6),cv.width,cv.height].join(','));$s('cyProgress').value=i+1;$s('cyStatus').textContent='已完成 '+(i+1)+' / '+path.length+' 張';
+ }
+ zip.file('displacement.csv',rows.join('\r\n'));$s('cyStop').disabled=true;$s('cyStatus').textContent='打包 ZIP 中 · '+(rows.length-1)+' / '+path.length+' 張';pg.textContent='打包 ZIP…';const blob=await zip.generateAsync({type:'blob'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='RC_cyclic_images.zip';a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);pg.textContent=(cyCancel?'已停止，部分輸出':'完成')+'：'+(rows.length-1)+' 張';$s('cyStatus').textContent=(cyCancel?'已停止':'已完成')+' · '+(rows.length-1)+' / '+path.length+' 張';
+ }catch(e){pg.textContent='失敗：'+e.message;$s('cyStatus').textContent='批次輸出失敗';}finally{cySet(old);SIM.busy=false;controls.forEach((e,i)=>e.disabled=disabled[i]);$s('cyStop').disabled=true;smCv.style.pointerEvents='';dirty();}
+};
+
+let last=performance.now();
+function tick(now){
+  const dt=Math.min(0.1,(now-last)/1000);last=now;
+  if(T.playing&&!T.onCover&&!SIM.busy){
+    T.t+=dt*T.speed;
+    const st=curStep();
+    if(T.t>=st.dur){
+      const ok=T.narr==='off'||T.speechDone||T.t>st.dur+25;
+      if(ok)advance();
+    }
+    const fill=(T.ki+clamp01(T.t/curStep().dur))/STAGES[T.si].steps.length;progBar.style.width=(fill*100).toFixed(1)+'%';
+  }else if(!T.onCover){const fill=(T.ki+clamp01(T.t/curStep().dur))/STAGES[T.si].steps.length;progBar.style.width=(fill*100).toFixed(1)+'%';}
+  stepTween(dt*Math.max(1,T.speed*0.75));
+  applyState();
+  const onSim=!T.onCover&&T.si===SIM_IDX;
+  if(simEl.style.display!==(onSim?'block':'none')){simEl.style.display=onSim?'block':'none';SIM.dirty=true;}
+  if(onSim&&SIM.dirty&&!SIM.busy){SIM.dirty=false;simPreview();}
+  applyCam();
+  R.render(scene,cam);
+  placeLabels();
+  requestAnimationFrame(tick);
+}
+camTo(OVER,true);
+resize();updateUI();
+requestAnimationFrame(tick);
+window.__T=T;window.__SIM=SIM;window.__jump=jump;window.__cam=(si,ki)=>camTo(lastCam(si,ki),true);
+})();
+</script>
+</body>
+</html>
